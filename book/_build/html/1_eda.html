@@ -1,0 +1,1258 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1. Exploración y preprocesamiento &#8212; Pronóstico de Bitcoin con Deep Learning</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '1_eda';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="2. Búsqueda de arquitectura" href="2_architecture_search.html" />
+    <link rel="prev" title="Pronóstico de Bitcoin con Deep Learning" href="intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Pronóstico de Bitcoin con Deep Learning</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Pronóstico de Bitcoin con Deep Learning
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">1. Exploración y preprocesamiento</a></li>
+<li class="toctree-l1"><a class="reference internal" href="2_architecture_search.html">2. Búsqueda de arquitectura</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_model_training.html">3. Entrenamiento, validación y prueba</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4_residual_analysis.html">4. Diagnóstico de residuos y conclusiones</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/1_eda.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>1. Exploración y preprocesamiento</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descargar-validar-y-construir-features">1.1 Descargar, validar y construir features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estadisticas-y-visualizacion">1.2 Estadísticas y visualización</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ventanas-supervisadas">1.3 Ventanas supervisadas</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="exploracion-y-preprocesamiento">
+<h1>1. Exploración y preprocesamiento<a class="headerlink" href="#exploracion-y-preprocesamiento" title="Link to this heading">#</a></h1>
+<p><strong>Pregunta:</strong> ¿es posible anticipar los cierres diarios y su variabilidad con información exclusivamente histórica? Se elige BTC/USDT spot de Binance, 2018–2025. Se usa resolución diaria UTC para que los horizontes correspondan a días de calendario. Antes de examinar estadísticas, se reserva el último 10% (mínimo 56 días).</p>
+<p>Si el entorno no tiene red, el modo DEMO sirve para comprobar el pipeline, no para inferencia sobre Bitcoin.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="n">ROOT</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'src'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">ROOT</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">parent</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'src'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">(),</span> <span class="s1">'Abra Jupyter desde la raíz o notebooks/'</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ROOT</span><span class="p">))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span><span class="p">,</span> <span class="n">Image</span><span class="p">,</span> <span class="n">Markdown</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span> <span class="k">as</span> <span class="n">p</span>
+<span class="n">DEMO</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># True = prueba sintética; nunca confundir con datos de mercado</span>
+<span class="n">WORK</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'demo'</span> <span class="k">if</span> <span class="n">DEMO</span> <span class="k">else</span> <span class="n">ROOT</span>
+<span class="n">TARGETS</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'Close'</span><span class="p">,</span> <span class="s1">'Volatility'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="descargar-validar-y-construir-features">
+<h2>1.1 Descargar, validar y construir features<a class="headerlink" href="#descargar-validar-y-construir-features" title="Link to this heading">#</a></h2>
+<p>Se ordenan fechas, se exige continuidad diaria y precios positivos. No se interpolan observaciones. El retorno logarítmico es <span class="math notranslate nohighlight">\(r_t=\log(P_t/P_{t-1})\)</span>. La volatilidad es <span class="math notranslate nohighlight">\(\sigma_t=\sqrt{365}\,\operatorname{std}(r_{t-29},\ldots,r_t)\)</span>, con desviación poblacional. Ambas variables se calculan causalmente; los 30 primeros valores de volatilidad son indefinidos.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">eda</span><span class="p">(</span><span class="n">WORK</span><span class="p">,</span> <span class="n">smoke</span><span class="o">=</span><span class="n">DEMO</span><span class="p">)</span>
+<span class="n">cut</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="o">-</span><span class="nb">max</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="o">*</span><span class="mf">.10</span><span class="p">),</span><span class="mi">56</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"N total:"</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span><span class="s2">"Inicio hold-out:"</span><span class="p">,</span><span class="n">df</span><span class="o">.</span><span class="n">Date</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">cut</span><span class="p">])</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="n">cut</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">35</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N total: 2922 Inicio hold-out: 2025-03-15 00:00:00
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Date</th>
+      <th>Close</th>
+      <th>LogReturn</th>
+      <th>Volatility</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>2018-01-01</td>
+      <td>13380.00</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2018-01-02</td>
+      <td>14675.11</td>
+      <td>0.092392</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2018-01-03</td>
+      <td>14919.51</td>
+      <td>0.016517</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2018-01-04</td>
+      <td>15059.54</td>
+      <td>0.009342</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>2018-01-05</td>
+      <td>16960.39</td>
+      <td>0.118869</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>2018-01-06</td>
+      <td>17069.79</td>
+      <td>0.006430</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>2018-01-07</td>
+      <td>16150.03</td>
+      <td>-0.055388</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>2018-01-08</td>
+      <td>14902.54</td>
+      <td>-0.080390</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>2018-01-09</td>
+      <td>14400.00</td>
+      <td>-0.034303</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>2018-01-10</td>
+      <td>14907.09</td>
+      <td>0.034609</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>2018-01-11</td>
+      <td>13238.78</td>
+      <td>-0.118687</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>2018-01-12</td>
+      <td>13740.01</td>
+      <td>0.037162</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>2018-01-13</td>
+      <td>14210.00</td>
+      <td>0.033634</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>2018-01-14</td>
+      <td>13474.99</td>
+      <td>-0.053111</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>2018-01-15</td>
+      <td>13539.93</td>
+      <td>0.004808</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>2018-01-16</td>
+      <td>10900.00</td>
+      <td>-0.216880</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>2018-01-17</td>
+      <td>10988.79</td>
+      <td>0.008113</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>2018-01-18</td>
+      <td>10961.97</td>
+      <td>-0.002444</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>2018-01-19</td>
+      <td>11474.98</td>
+      <td>0.045737</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>2018-01-20</td>
+      <td>12799.94</td>
+      <td>0.109271</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>2018-01-21</td>
+      <td>11530.00</td>
+      <td>-0.104488</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>2018-01-22</td>
+      <td>10760.05</td>
+      <td>-0.069112</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>2018-01-23</td>
+      <td>10799.18</td>
+      <td>0.003630</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>2018-01-24</td>
+      <td>11349.99</td>
+      <td>0.049747</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>2018-01-25</td>
+      <td>11175.27</td>
+      <td>-0.015514</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>2018-01-26</td>
+      <td>11089.00</td>
+      <td>-0.007750</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>2018-01-27</td>
+      <td>11491.00</td>
+      <td>0.035610</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>2018-01-28</td>
+      <td>11879.95</td>
+      <td>0.033288</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>2018-01-29</td>
+      <td>11251.00</td>
+      <td>-0.054395</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>2018-01-30</td>
+      <td>10237.51</td>
+      <td>-0.094399</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>2018-01-31</td>
+      <td>10285.10</td>
+      <td>0.004638</td>
+      <td>1.332790</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>2018-02-01</td>
+      <td>9224.52</td>
+      <td>-0.108831</td>
+      <td>1.325602</td>
+    </tr>
+    <tr>
+      <th>32</th>
+      <td>2018-02-02</td>
+      <td>8873.03</td>
+      <td>-0.038849</td>
+      <td>1.322940</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>2018-02-03</td>
+      <td>9199.96</td>
+      <td>0.036183</td>
+      <td>1.332688</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>2018-02-04</td>
+      <td>8184.81</td>
+      <td>-0.116919</td>
+      <td>1.285950</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><strong>Interpretación.</strong> Se obtuvieron 2.922 observaciones diarias y el hold-out comienza el 15 de marzo de 2025 para el precio. Los valores faltantes iniciales de retornos y volatilidad son consecuencia de sus ventanas de cálculo, no de datos de mercado ausentes.</p>
+</section>
+<section id="estadisticas-y-visualizacion">
+<h2>1.2 Estadísticas y visualización<a class="headerlink" href="#estadisticas-y-visualizacion" title="Link to this heading">#</a></h2>
+<p>ADF contrasta raíz unitaria; p pequeño es evidencia en contra de no estacionariedad por raíz unitaria. ARCH-LM contrasta heterocedasticidad condicional. La ACF de cuadrados ayuda a identificar agrupamientos de volatilidad. No eliminar extremos únicamente por ser extremos: podrían ser eventos reales.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"descriptive.csv"</span><span class="p">,</span><span class="s2">"stationarity.csv"</span><span class="p">,</span><span class="s2">"heteroskedasticity.csv"</span><span class="p">):</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">WORK</span><span class="o">/</span><span class="s2">"results"</span><span class="o">/</span><span class="n">name</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">Image</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">WORK</span><span class="o">/</span><span class="s2">"notebooks/figs/eda.png"</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Unnamed: 0</th>
+      <th>Close</th>
+      <th>LogReturn</th>
+      <th>Volatility</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>count</td>
+      <td>2630.000000</td>
+      <td>2629.000000</td>
+      <td>2600.000000</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>mean</td>
+      <td>29937.119722</td>
+      <td>0.000699</td>
+      <td>0.617162</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>std</td>
+      <td>24503.662461</td>
+      <td>0.036132</td>
+      <td>0.263928</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>min</td>
+      <td>3211.720000</td>
+      <td>-0.502607</td>
+      <td>0.164745</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>25%</td>
+      <td>9136.232500</td>
+      <td>-0.014311</td>
+      <td>0.451653</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>50%</td>
+      <td>23145.760000</td>
+      <td>0.000631</td>
+      <td>0.568903</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>75%</td>
+      <td>44366.940000</td>
+      <td>0.016231</td>
+      <td>0.720012</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>max</td>
+      <td>106143.820000</td>
+      <td>0.178449</td>
+      <td>2.082177</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>variable</th>
+      <th>ADF</th>
+      <th>pvalue</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Close</td>
+      <td>-0.845606</td>
+      <td>0.805357</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>LogReturn</td>
+      <td>-35.820068</td>
+      <td>0.000000</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>ARCH_LM</th>
+      <th>pvalue</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>44.225924</td>
+      <td>0.000003</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="_images/09096f95216da3b874815402da7705822e842b7f4620a347e22a7d82d5260d40.png" src="_images/09096f95216da3b874815402da7705822e842b7f4620a347e22a7d82d5260d40.png" />
+</div>
+</div>
+<p><strong>Estadísticas descriptivas.</strong> En el tramo de desarrollo, el precio medio fue 29.937,12 USDT y su desviación estándar 24.503,66 USDT. El retorno medio fue 0,000699 y la volatilidad anualizada media 61,72%, reflejando una elevada variabilidad.</p>
+<p><strong>Pruebas estadísticas.</strong> ADF no rechaza raíz unitaria para el precio (p=0,805357), pero sí para los retornos (p≈0). ARCH-LM rechaza homocedasticidad condicional (p=0,000003), respaldando el estudio separado de la volatilidad.</p>
+</section>
+<section id="ventanas-supervisadas">
+<h2>1.3 Ventanas supervisadas<a class="headerlink" href="#ventanas-supervisadas" title="Link to this heading">#</a></h2>
+<p>Cada X contiene L días previos y cada y contiene H días futuros. Se crean las 16 combinaciones para cada objetivo. Los tamaños se computan solo sobre el periodo de desarrollo.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">src.splits</span><span class="w"> </span><span class="kn">import</span> <span class="n">windows</span><span class="p">,</span><span class="n">SIZES</span>
+<span class="n">rows</span><span class="o">=</span><span class="p">[]</span>
+<span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">TARGETS</span><span class="p">:</span>
+    <span class="n">values</span><span class="p">,</span> <span class="n">dates</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">target_data</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="n">target</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">L</span> <span class="ow">in</span> <span class="n">SIZES</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">H</span> <span class="ow">in</span> <span class="n">SIZES</span><span class="p">:</span>
+            <span class="n">X</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">orig</span> <span class="o">=</span> <span class="n">windows</span><span class="p">(</span><span class="n">values</span><span class="p">[:</span><span class="n">n</span><span class="p">],</span><span class="n">L</span><span class="p">,</span><span class="n">H</span><span class="p">)</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">target</span><span class="p">,</span><span class="n">lag</span><span class="o">=</span><span class="n">L</span><span class="p">,</span><span class="n">H</span><span class="o">=</span><span class="n">H</span><span class="p">,</span><span class="n">X</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span><span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>target</th>
+      <th>lag</th>
+      <th>H</th>
+      <th>X</th>
+      <th>y</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Close</td>
+      <td>7</td>
+      <td>7</td>
+      <td>(2617, 7)</td>
+      <td>(2617, 7)</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Close</td>
+      <td>7</td>
+      <td>14</td>
+      <td>(2610, 7)</td>
+      <td>(2610, 14)</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Close</td>
+      <td>7</td>
+      <td>21</td>
+      <td>(2603, 7)</td>
+      <td>(2603, 21)</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Close</td>
+      <td>7</td>
+      <td>28</td>
+      <td>(2596, 7)</td>
+      <td>(2596, 28)</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Close</td>
+      <td>14</td>
+      <td>7</td>
+      <td>(2610, 14)</td>
+      <td>(2610, 7)</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Close</td>
+      <td>14</td>
+      <td>14</td>
+      <td>(2603, 14)</td>
+      <td>(2603, 14)</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Close</td>
+      <td>14</td>
+      <td>21</td>
+      <td>(2596, 14)</td>
+      <td>(2596, 21)</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Close</td>
+      <td>14</td>
+      <td>28</td>
+      <td>(2589, 14)</td>
+      <td>(2589, 28)</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>Close</td>
+      <td>21</td>
+      <td>7</td>
+      <td>(2603, 21)</td>
+      <td>(2603, 7)</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>Close</td>
+      <td>21</td>
+      <td>14</td>
+      <td>(2596, 21)</td>
+      <td>(2596, 14)</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>Close</td>
+      <td>21</td>
+      <td>21</td>
+      <td>(2589, 21)</td>
+      <td>(2589, 21)</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>Close</td>
+      <td>21</td>
+      <td>28</td>
+      <td>(2582, 21)</td>
+      <td>(2582, 28)</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>Close</td>
+      <td>28</td>
+      <td>7</td>
+      <td>(2596, 28)</td>
+      <td>(2596, 7)</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>Close</td>
+      <td>28</td>
+      <td>14</td>
+      <td>(2589, 28)</td>
+      <td>(2589, 14)</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>Close</td>
+      <td>28</td>
+      <td>21</td>
+      <td>(2582, 28)</td>
+      <td>(2582, 21)</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>Close</td>
+      <td>28</td>
+      <td>28</td>
+      <td>(2575, 28)</td>
+      <td>(2575, 28)</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>Volatility</td>
+      <td>7</td>
+      <td>7</td>
+      <td>(2587, 7)</td>
+      <td>(2587, 7)</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>Volatility</td>
+      <td>7</td>
+      <td>14</td>
+      <td>(2580, 7)</td>
+      <td>(2580, 14)</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>Volatility</td>
+      <td>7</td>
+      <td>21</td>
+      <td>(2573, 7)</td>
+      <td>(2573, 21)</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>Volatility</td>
+      <td>7</td>
+      <td>28</td>
+      <td>(2566, 7)</td>
+      <td>(2566, 28)</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>Volatility</td>
+      <td>14</td>
+      <td>7</td>
+      <td>(2580, 14)</td>
+      <td>(2580, 7)</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>Volatility</td>
+      <td>14</td>
+      <td>14</td>
+      <td>(2573, 14)</td>
+      <td>(2573, 14)</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>Volatility</td>
+      <td>14</td>
+      <td>21</td>
+      <td>(2566, 14)</td>
+      <td>(2566, 21)</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>Volatility</td>
+      <td>14</td>
+      <td>28</td>
+      <td>(2559, 14)</td>
+      <td>(2559, 28)</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>Volatility</td>
+      <td>21</td>
+      <td>7</td>
+      <td>(2573, 21)</td>
+      <td>(2573, 7)</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>Volatility</td>
+      <td>21</td>
+      <td>14</td>
+      <td>(2566, 21)</td>
+      <td>(2566, 14)</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>Volatility</td>
+      <td>21</td>
+      <td>21</td>
+      <td>(2559, 21)</td>
+      <td>(2559, 21)</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>Volatility</td>
+      <td>21</td>
+      <td>28</td>
+      <td>(2552, 21)</td>
+      <td>(2552, 28)</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>Volatility</td>
+      <td>28</td>
+      <td>7</td>
+      <td>(2566, 28)</td>
+      <td>(2566, 7)</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>Volatility</td>
+      <td>28</td>
+      <td>14</td>
+      <td>(2559, 28)</td>
+      <td>(2559, 14)</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>Volatility</td>
+      <td>28</td>
+      <td>21</td>
+      <td>(2552, 28)</td>
+      <td>(2552, 21)</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>Volatility</td>
+      <td>28</td>
+      <td>28</td>
+      <td>(2545, 28)</td>
+      <td>(2545, 28)</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><strong>Interpretación.</strong> Se construyeron 16 combinaciones por objetivo. Al aumentar los lags y el horizonte disminuye la cantidad de ejemplos disponibles; la volatilidad dispone de 30 observaciones menos por su ventana inicial.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Pronóstico de Bitcoin con Deep Learning</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="2_architecture_search.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">2. Búsqueda de arquitectura</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descargar-validar-y-construir-features">1.1 Descargar, validar y construir features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estadisticas-y-visualizacion">1.2 Estadísticas y visualización</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ventanas-supervisadas">1.3 Ventanas supervisadas</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Carlos Romero y Camilo Mujica
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

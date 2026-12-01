@@ -1,0 +1,1963 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3. Entrenamiento, validación y prueba &#8212; Pronóstico de Bitcoin con Deep Learning</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '3_model_training';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="4. Diagnóstico de residuos y conclusiones" href="4_residual_analysis.html" />
+    <link rel="prev" title="2. Búsqueda de arquitectura" href="2_architecture_search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Pronóstico de Bitcoin con Deep Learning</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Pronóstico de Bitcoin con Deep Learning
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_eda.html">1. Exploración y preprocesamiento</a></li>
+<li class="toctree-l1"><a class="reference internal" href="2_architecture_search.html">2. Búsqueda de arquitectura</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">3. Entrenamiento, validación y prueba</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4_residual_analysis.html">4. Diagnóstico de residuos y conclusiones</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/3_model_training.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>3. Entrenamiento, validación y prueba</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#auditoria-de-particiones">3.1 Auditoría de particiones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entrenar-las-48-combinaciones-por-objetivo">3.2 Entrenar las 48 combinaciones por objetivo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-y-hold-out">3.3 Comparación y hold-out</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-los-resultados">Interpretación de los resultados</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="entrenamiento-validacion-y-prueba">
+<h1>3. Entrenamiento, validación y prueba<a class="headerlink" href="#entrenamiento-validacion-y-prueba" title="Link to this heading">#</a></h1>
+<p>Se comparan las tres estrategias de tsxv. El adaptador expande anclas nativas a bloques diarios y purga targets solapados para hacer BDS viable. Forward Chaining es causal; K-Fold y Group K-Fold pueden incluir futuro. La selección de L por H utiliza únicamente Forward Chaining. Se refit con todos los datos anteriores al hold-out y se evalúan orígenes rodantes sin reentrenamiento.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="n">ROOT</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'src'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">ROOT</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">parent</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'src'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">(),</span> <span class="s1">'Abra Jupyter desde la raíz o notebooks/'</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ROOT</span><span class="p">))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span><span class="p">,</span> <span class="n">Image</span><span class="p">,</span> <span class="n">Markdown</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span> <span class="k">as</span> <span class="n">p</span>
+<span class="n">DEMO</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># True = prueba sintética; nunca confundir con datos de mercado</span>
+<span class="n">WORK</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'demo'</span> <span class="k">if</span> <span class="n">DEMO</span> <span class="k">else</span> <span class="n">ROOT</span>
+<span class="n">TARGETS</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'Close'</span><span class="p">,</span> <span class="s1">'Volatility'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="auditoria-de-particiones">
+<h2>3.1 Auditoría de particiones<a class="headerlink" href="#auditoria-de-particiones" title="Link to this heading">#</a></h2>
+<p>Se verifica que los intervalos objetivo de train y val no compartan fechas. El test queda fuera de todos los folds.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">src.splits</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_indices</span><span class="p">,</span><span class="n">STRATEGIES</span><span class="p">,</span><span class="n">SIZES</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="n">df</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">WORK</span><span class="p">,</span><span class="n">smoke</span><span class="o">=</span><span class="n">DEMO</span><span class="p">)</span>
+<span class="n">v</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">n</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">target_data</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="s2">"Close"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">strategy</span> <span class="ow">in</span> <span class="n">STRATEGIES</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,(</span><span class="n">tr</span><span class="p">,</span><span class="n">va</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">split_indices</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="mi">14</span><span class="p">,</span><span class="mi">14</span><span class="p">,</span><span class="n">strategy</span><span class="p">,</span><span class="n">smoke</span><span class="o">=</span><span class="n">DEMO</span><span class="p">),</span><span class="mi">1</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="ow">not</span> <span class="nb">set</span><span class="p">((</span><span class="n">tr</span><span class="p">[:,</span><span class="kc">None</span><span class="p">]</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">14</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">((</span><span class="n">va</span><span class="p">[:,</span><span class="kc">None</span><span class="p">]</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">14</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">strategy</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">),</span><span class="nb">len</span><span class="p">(</span><span class="n">va</span><span class="p">),</span><span class="nb">str</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">va</span><span class="o">.</span><span class="n">min</span><span class="p">()])[:</span><span class="mi">10</span><span class="p">],</span><span class="nb">str</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">va</span><span class="o">.</span><span class="n">max</span><span class="p">()])[:</span><span class="mi">10</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>groupKFold 1 1877 648 2019-11-08 2024-02-22
+groupKFold 2 1735 777 2019-04-06 2025-03-01
+groupKFold 3 1635 864 2018-09-02 2024-10-23
+groupKFold 4 1635 864 2018-01-29 2024-03-21
+groupKFold 5 1648 864 2018-01-15 2024-03-07
+forwardChaining 1 865 216 2020-06-11 2021-01-12
+forwardChaining 2 1081 216 2021-01-13 2021-08-16
+forwardChaining 3 1513 216 2022-03-21 2022-10-22
+forwardChaining 4 1945 216 2023-05-27 2023-12-28
+forwardChaining 5 2377 213 2024-08-01 2025-03-01
+kFold 1 2361 216 2018-09-02 2019-04-05
+kFold 2 2361 216 2019-11-08 2020-06-10
+kFold 3 2361 216 2021-08-17 2022-03-20
+kFold 4 2361 216 2022-10-23 2023-05-26
+kFold 5 2377 213 2024-08-01 2025-03-01
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">product</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">perf_counter</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.splits</span><span class="w"> </span><span class="kn">import</span> <span class="n">split_indices</span><span class="p">,</span> <span class="n">SIZES</span><span class="p">,</span> <span class="n">STRATEGIES</span>
+
+<span class="n">audit_rows</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">TARGETS</span><span class="p">:</span>
+
+    <span class="n">values</span><span class="p">,</span> <span class="n">dates</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">target_data</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">L</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">strategy</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span>
+        <span class="n">SIZES</span><span class="p">,</span>
+        <span class="n">SIZES</span><span class="p">,</span>
+        <span class="n">STRATEGIES</span>
+    <span class="p">):</span>
+
+        <span class="n">start</span> <span class="o">=</span> <span class="n">perf_counter</span><span class="p">()</span>
+
+        <span class="n">folds</span> <span class="o">=</span> <span class="n">split_indices</span><span class="p">(</span>
+            <span class="n">n</span><span class="p">,</span>
+            <span class="n">L</span><span class="p">,</span>
+            <span class="n">H</span><span class="p">,</span>
+            <span class="n">strategy</span><span class="p">,</span>
+            <span class="n">smoke</span><span class="o">=</span><span class="n">DEMO</span>
+        <span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">fold</span><span class="p">,</span> <span class="p">(</span><span class="n">tr</span><span class="p">,</span> <span class="n">va</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">folds</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+
+            <span class="n">train_targets</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">tr</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">H</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+            <span class="p">)</span>
+
+            <span class="n">val_targets</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">va</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">H</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+            <span class="p">)</span>
+
+            <span class="c1"># Verificar que no exista fuga entre targets</span>
+            <span class="k">assert</span> <span class="ow">not</span> <span class="n">train_targets</span> <span class="o">&amp;</span> <span class="n">val_targets</span>
+
+            <span class="c1"># Verificar que el hold-out quede intacto</span>
+            <span class="k">assert</span> <span class="n">tr</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="n">H</span> <span class="o">&lt;=</span> <span class="n">n</span>
+            <span class="k">assert</span> <span class="n">va</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="n">H</span> <span class="o">&lt;=</span> <span class="n">n</span>
+
+            <span class="c1"># Verificar causalidad temporal</span>
+            <span class="k">if</span> <span class="n">strategy</span> <span class="o">==</span> <span class="s2">"forwardChaining"</span><span class="p">:</span>
+                <span class="k">assert</span> <span class="n">tr</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="n">H</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="n">va</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+
+            <span class="n">audit_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                <span class="s2">"target"</span><span class="p">:</span> <span class="n">target</span><span class="p">,</span>
+                <span class="s2">"lag"</span><span class="p">:</span> <span class="n">L</span><span class="p">,</span>
+                <span class="s2">"horizon"</span><span class="p">:</span> <span class="n">H</span><span class="p">,</span>
+                <span class="s2">"strategy"</span><span class="p">:</span> <span class="n">strategy</span><span class="p">,</span>
+                <span class="s2">"fold"</span><span class="p">:</span> <span class="n">fold</span><span class="p">,</span>
+                <span class="s2">"n_train"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">),</span>
+                <span class="s2">"n_val"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">va</span><span class="p">),</span>
+                <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"OK"</span>
+            <span class="p">})</span>
+
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">target</span><span class="si">:</span><span class="s2">12</span><span class="si">}</span><span class="s2"> | "</span>
+            <span class="sa">f</span><span class="s2">"L=</span><span class="si">{</span><span class="n">L</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2"> | H=</span><span class="si">{</span><span class="n">H</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2"> | "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">strategy</span><span class="si">:</span><span class="s2">16</span><span class="si">}</span><span class="s2"> | "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">folds</span><span class="p">)</span><span class="si">}</span><span class="s2"> folds | "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s | OK"</span>
+        <span class="p">)</span>
+
+<span class="n">audit</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">audit_rows</span><span class="p">)</span>
+
+<span class="n">audit</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+    <span class="n">WORK</span> <span class="o">/</span> <span class="s2">"results"</span> <span class="o">/</span> <span class="s2">"split_audit.csv"</span><span class="p">,</span>
+    <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+<span class="p">)</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">audit</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Total folds verificados:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">audit</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Auditoría completada correctamente."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Close        | L= 7 | H= 7 | groupKFold       | 5 folds | 0.024s | OK
+Close        | L= 7 | H= 7 | forwardChaining  | 5 folds | 0.011s | OK
+Close        | L= 7 | H= 7 | kFold            | 5 folds | 0.014s | OK
+Close        | L= 7 | H=14 | groupKFold       | 5 folds | 0.029s | OK
+Close        | L= 7 | H=14 | forwardChaining  | 5 folds | 0.016s | OK
+Close        | L= 7 | H=14 | kFold            | 5 folds | 0.022s | OK
+Close        | L= 7 | H=21 | groupKFold       | 5 folds | 0.040s | OK
+Close        | L= 7 | H=21 | forwardChaining  | 5 folds | 0.022s | OK
+Close        | L= 7 | H=21 | kFold            | 5 folds | 0.031s | OK
+Close        | L= 7 | H=28 | groupKFold       | 5 folds | 0.046s | OK
+Close        | L= 7 | H=28 | forwardChaining  | 5 folds | 0.031s | OK
+Close        | L= 7 | H=28 | kFold            | 5 folds | 0.043s | OK
+Close        | L=14 | H= 7 | groupKFold       | 5 folds | 0.020s | OK
+Close        | L=14 | H= 7 | forwardChaining  | 5 folds | 0.009s | OK
+Close        | L=14 | H= 7 | kFold            | 5 folds | 0.014s | OK
+Close        | L=14 | H=14 | groupKFold       | 5 folds | 0.029s | OK
+Close        | L=14 | H=14 | forwardChaining  | 5 folds | 0.015s | OK
+Close        | L=14 | H=14 | kFold            | 5 folds | 0.023s | OK
+Close        | L=14 | H=21 | groupKFold       | 5 folds | 0.039s | OK
+Close        | L=14 | H=21 | forwardChaining  | 5 folds | 0.022s | OK
+Close        | L=14 | H=21 | kFold            | 5 folds | 0.034s | OK
+Close        | L=14 | H=28 | groupKFold       | 5 folds | 0.048s | OK
+Close        | L=14 | H=28 | forwardChaining  | 5 folds | 0.029s | OK
+Close        | L=14 | H=28 | kFold            | 5 folds | 0.044s | OK
+Close        | L=21 | H= 7 | groupKFold       | 5 folds | 0.021s | OK
+Close        | L=21 | H= 7 | forwardChaining  | 5 folds | 0.010s | OK
+Close        | L=21 | H= 7 | kFold            | 5 folds | 0.016s | OK
+Close        | L=21 | H=14 | groupKFold       | 5 folds | 0.034s | OK
+Close        | L=21 | H=14 | forwardChaining  | 5 folds | 0.016s | OK
+Close        | L=21 | H=14 | kFold            | 5 folds | 0.023s | OK
+Close        | L=21 | H=21 | groupKFold       | 5 folds | 0.037s | OK
+Close        | L=21 | H=21 | forwardChaining  | 5 folds | 0.022s | OK
+Close        | L=21 | H=21 | kFold            | 5 folds | 0.032s | OK
+Close        | L=21 | H=28 | groupKFold       | 5 folds | 0.047s | OK
+Close        | L=21 | H=28 | forwardChaining  | 5 folds | 0.030s | OK
+Close        | L=21 | H=28 | kFold            | 5 folds | 0.044s | OK
+Close        | L=28 | H= 7 | groupKFold       | 5 folds | 0.020s | OK
+Close        | L=28 | H= 7 | forwardChaining  | 5 folds | 0.010s | OK
+Close        | L=28 | H= 7 | kFold            | 5 folds | 0.013s | OK
+Close        | L=28 | H=14 | groupKFold       | 5 folds | 0.032s | OK
+Close        | L=28 | H=14 | forwardChaining  | 5 folds | 0.019s | OK
+Close        | L=28 | H=14 | kFold            | 5 folds | 0.026s | OK
+Close        | L=28 | H=21 | groupKFold       | 5 folds | 0.039s | OK
+Close        | L=28 | H=21 | forwardChaining  | 5 folds | 0.024s | OK
+Close        | L=28 | H=21 | kFold            | 5 folds | 0.031s | OK
+Close        | L=28 | H=28 | groupKFold       | 5 folds | 0.044s | OK
+Close        | L=28 | H=28 | forwardChaining  | 5 folds | 0.029s | OK
+Close        | L=28 | H=28 | kFold            | 5 folds | 0.042s | OK
+Volatility   | L= 7 | H= 7 | groupKFold       | 5 folds | 0.019s | OK
+Volatility   | L= 7 | H= 7 | forwardChaining  | 5 folds | 0.009s | OK
+Volatility   | L= 7 | H= 7 | kFold            | 5 folds | 0.014s | OK
+Volatility   | L= 7 | H=14 | groupKFold       | 5 folds | 0.030s | OK
+Volatility   | L= 7 | H=14 | forwardChaining  | 5 folds | 0.019s | OK
+Volatility   | L= 7 | H=14 | kFold            | 5 folds | 0.024s | OK
+Volatility   | L= 7 | H=21 | groupKFold       | 5 folds | 0.039s | OK
+Volatility   | L= 7 | H=21 | forwardChaining  | 5 folds | 0.023s | OK
+Volatility   | L= 7 | H=21 | kFold            | 5 folds | 0.031s | OK
+Volatility   | L= 7 | H=28 | groupKFold       | 5 folds | 0.047s | OK
+Volatility   | L= 7 | H=28 | forwardChaining  | 5 folds | 0.035s | OK
+Volatility   | L= 7 | H=28 | kFold            | 5 folds | 0.047s | OK
+Volatility   | L=14 | H= 7 | groupKFold       | 5 folds | 0.020s | OK
+Volatility   | L=14 | H= 7 | forwardChaining  | 5 folds | 0.009s | OK
+Volatility   | L=14 | H= 7 | kFold            | 5 folds | 0.013s | OK
+Volatility   | L=14 | H=14 | groupKFold       | 5 folds | 0.028s | OK
+Volatility   | L=14 | H=14 | forwardChaining  | 5 folds | 0.017s | OK
+Volatility   | L=14 | H=14 | kFold            | 5 folds | 0.022s | OK
+Volatility   | L=14 | H=21 | groupKFold       | 5 folds | 0.039s | OK
+Volatility   | L=14 | H=21 | forwardChaining  | 5 folds | 0.024s | OK
+Volatility   | L=14 | H=21 | kFold            | 5 folds | 0.031s | OK
+Volatility   | L=14 | H=28 | groupKFold       | 5 folds | 0.045s | OK
+Volatility   | L=14 | H=28 | forwardChaining  | 5 folds | 0.029s | OK
+Volatility   | L=14 | H=28 | kFold            | 5 folds | 0.040s | OK
+Volatility   | L=21 | H= 7 | groupKFold       | 5 folds | 0.017s | OK
+Volatility   | L=21 | H= 7 | forwardChaining  | 5 folds | 0.007s | OK
+Volatility   | L=21 | H= 7 | kFold            | 5 folds | 0.012s | OK
+Volatility   | L=21 | H=14 | groupKFold       | 5 folds | 0.028s | OK
+Volatility   | L=21 | H=14 | forwardChaining  | 5 folds | 0.015s | OK
+Volatility   | L=21 | H=14 | kFold            | 5 folds | 0.022s | OK
+Volatility   | L=21 | H=21 | groupKFold       | 5 folds | 0.036s | OK
+Volatility   | L=21 | H=21 | forwardChaining  | 5 folds | 0.020s | OK
+Volatility   | L=21 | H=21 | kFold            | 5 folds | 0.030s | OK
+Volatility   | L=21 | H=28 | groupKFold       | 5 folds | 0.047s | OK
+Volatility   | L=21 | H=28 | forwardChaining  | 5 folds | 0.028s | OK
+Volatility   | L=21 | H=28 | kFold            | 5 folds | 0.043s | OK
+Volatility   | L=28 | H= 7 | groupKFold       | 5 folds | 0.019s | OK
+Volatility   | L=28 | H= 7 | forwardChaining  | 5 folds | 0.008s | OK
+Volatility   | L=28 | H= 7 | kFold            | 5 folds | 0.012s | OK
+Volatility   | L=28 | H=14 | groupKFold       | 5 folds | 0.030s | OK
+Volatility   | L=28 | H=14 | forwardChaining  | 5 folds | 0.016s | OK
+Volatility   | L=28 | H=14 | kFold            | 5 folds | 0.025s | OK
+Volatility   | L=28 | H=21 | groupKFold       | 5 folds | 0.037s | OK
+Volatility   | L=28 | H=21 | forwardChaining  | 5 folds | 0.028s | OK
+Volatility   | L=28 | H=21 | kFold            | 5 folds | 0.037s | OK
+Volatility   | L=28 | H=28 | groupKFold       | 5 folds | 0.050s | OK
+Volatility   | L=28 | H=28 | forwardChaining  | 5 folds | 0.028s | OK
+Volatility   | L=28 | H=28 | kFold            | 5 folds | 0.039s | OK
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>target</th>
+      <th>lag</th>
+      <th>horizon</th>
+      <th>strategy</th>
+      <th>fold</th>
+      <th>n_train</th>
+      <th>n_val</th>
+      <th>status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Close</td>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>1</td>
+      <td>1927</td>
+      <td>654</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Close</td>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>2</td>
+      <td>1751</td>
+      <td>824</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Close</td>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>3</td>
+      <td>1697</td>
+      <td>872</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Close</td>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>4</td>
+      <td>1697</td>
+      <td>872</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Close</td>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>5</td>
+      <td>1703</td>
+      <td>872</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>475</th>
+      <td>Volatility</td>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>1</td>
+      <td>2279</td>
+      <td>212</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th>476</th>
+      <td>Volatility</td>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>2</td>
+      <td>2279</td>
+      <td>212</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th>477</th>
+      <td>Volatility</td>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>3</td>
+      <td>2279</td>
+      <td>212</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th>478</th>
+      <td>Volatility</td>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>4</td>
+      <td>2279</td>
+      <td>212</td>
+      <td>OK</td>
+    </tr>
+    <tr>
+      <th>479</th>
+      <td>Volatility</td>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>5</td>
+      <td>2333</td>
+      <td>185</td>
+      <td>OK</td>
+    </tr>
+  </tbody>
+</table>
+<p>480 rows × 8 columns</p>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Total folds verificados: 480
+Auditoría completada correctamente.
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Interpretación.</strong> La auditoría de 480 folds finalizó correctamente. No se detectaron targets solapados entre entrenamiento y validación ni invasión del hold-out; Forward Chaining respetó la causalidad temporal. K-Fold utiliza el adaptador de índices acotado para evitar el problema de memoria de tsxv.</p>
+</section>
+<section id="entrenar-las-48-combinaciones-por-objetivo">
+<h2>3.2 Entrenar las 48 combinaciones por objetivo<a class="headerlink" href="#entrenar-las-48-combinaciones-por-objetivo" title="Link to this heading">#</a></h2>
+<p>Se guardan predicciones de train/val por fold, por paso y fecha, métricas y baseline de persistencia. Los scalers nunca ven validación ni hold-out durante fit.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">TARGETS</span><span class="p">:</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">WORK</span><span class="p">,</span><span class="n">df</span><span class="p">,</span><span class="n">target</span><span class="p">,</span><span class="n">smoke</span><span class="o">=</span><span class="n">DEMO</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>WARNING:tensorflow:From site-packages/keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:5 out of the last 15 calls to &lt;function TensorFlowTrainer.make_predict_function.&lt;locals&gt;.one_step_on_data_distributed at 0x00000224D21EBEB0&gt; triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 12 calls to &lt;function TensorFlowTrainer.make_predict_function.&lt;locals&gt;.one_step_on_data_distributed at 0x00000224D4C5C9D0&gt; triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+Close: L=7, H=7 terminado
+Close: L=7, H=14 terminado
+Close: L=7, H=21 terminado
+Close: L=7, H=28 terminado
+Close: L=14, H=7 terminado
+Close: L=14, H=14 terminado
+Close: L=14, H=21 terminado
+Close: L=14, H=28 terminado
+Close: L=21, H=7 terminado
+Close: L=21, H=14 terminado
+Close: L=21, H=21 terminado
+Close: L=21, H=28 terminado
+Close: L=28, H=7 terminado
+Close: L=28, H=14 terminado
+Close: L=28, H=21 terminado
+Close: L=28, H=28 terminado
+Volatility: L=7, H=7 terminado
+Volatility: L=7, H=14 terminado
+Volatility: L=7, H=21 terminado
+Volatility: L=7, H=28 terminado
+Volatility: L=14, H=7 terminado
+Volatility: L=14, H=14 terminado
+Volatility: L=14, H=21 terminado
+Volatility: L=14, H=28 terminado
+Volatility: L=21, H=7 terminado
+Volatility: L=21, H=14 terminado
+Volatility: L=21, H=21 terminado
+Volatility: L=21, H=28 terminado
+Volatility: L=28, H=7 terminado
+Volatility: L=28, H=14 terminado
+Volatility: L=28, H=21 terminado
+Volatility: L=28, H=28 terminado
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Interpretación.</strong> Se completaron las 48 combinaciones de ventanas y estrategias por objetivo, con cinco folds cada una. Se evaluó también persistencia como referencia para determinar si la MLP aporta valor predictivo.</p>
+</section>
+<section id="comparacion-y-hold-out">
+<h2>3.3 Comparación y hold-out<a class="headerlink" href="#comparacion-y-hold-out" title="Link to this heading">#</a></h2>
+<p>RMSE, MAPE, MAE y MSE se calculan en unidades originales por paso y promedian sobre H. La selección se realiza con validación; el hold-out es evidencia final separada. Si el MLP no supera persistencia, se reporta sin ocultarlo.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">TARGETS</span><span class="p">:</span>
+    <span class="n">prefix</span><span class="o">=</span><span class="s2">""</span> <span class="k">if</span> <span class="n">target</span><span class="o">==</span><span class="s2">"Close"</span> <span class="k">else</span> <span class="s2">"volatility_"</span>
+    <span class="n">r</span><span class="o">=</span><span class="n">WORK</span><span class="o">/</span><span class="s2">"results"</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="sa">f</span><span class="s2">"### </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">r</span><span class="o">/</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">validation_summary.csv"</span><span class="p">))</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">r</span><span class="o">/</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">selected_models.csv"</span><span class="p">))</span>
+    <span class="n">hold</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">r</span><span class="o">/</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">holdout_metrics.csv"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">hold</span><span class="p">[</span><span class="n">hold</span><span class="o">.</span><span class="n">step</span><span class="o">==</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<h3 class="rubric" id="close">Close</h3>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>lag</th>
+      <th>H</th>
+      <th>strategy</th>
+      <th>model</th>
+      <th>RMSE_mean</th>
+      <th>RMSE_std</th>
+      <th>MAPE_mean</th>
+      <th>MAPE_std</th>
+      <th>MAE_mean</th>
+      <th>MAE_std</th>
+      <th>MSE_mean</th>
+      <th>MSE_std</th>
+      <th>BDS_pvalue_h1_mean</th>
+      <th>BDS_pvalue_h1_std</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>7</td>
+      <td>7</td>
+      <td>forwardChaining</td>
+      <td>MLP</td>
+      <td>3665.266937</td>
+      <td>2068.079318</td>
+      <td>7.223196</td>
+      <td>3.471868</td>
+      <td>2768.096172</td>
+      <td>1790.636195</td>
+      <td>1.782281e+07</td>
+      <td>1.906511e+07</td>
+      <td>2.907166e-12</td>
+      <td>6.500621e-12</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>7</td>
+      <td>7</td>
+      <td>forwardChaining</td>
+      <td>Naive</td>
+      <td>2469.859892</td>
+      <td>1305.856383</td>
+      <td>4.443734</td>
+      <td>1.491106</td>
+      <td>1775.446597</td>
+      <td>1106.466390</td>
+      <td>8.085925e+06</td>
+      <td>7.517002e+06</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>MLP</td>
+      <td>2802.309612</td>
+      <td>333.381956</td>
+      <td>11.656607</td>
+      <td>3.215497</td>
+      <td>2072.347078</td>
+      <td>191.463255</td>
+      <td>8.212727e+06</td>
+      <td>2.100146e+06</td>
+      <td>4.427779e-35</td>
+      <td>9.900813e-35</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>Naive</td>
+      <td>2092.846775</td>
+      <td>420.324625</td>
+      <td>4.884378</td>
+      <td>0.370468</td>
+      <td>1309.375544</td>
+      <td>270.608891</td>
+      <td>4.865670e+06</td>
+      <td>2.123719e+06</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>7</td>
+      <td>7</td>
+      <td>kFold</td>
+      <td>MLP</td>
+      <td>2249.092933</td>
+      <td>1834.401656</td>
+      <td>7.001790</td>
+      <td>3.053627</td>
+      <td>1763.987549</td>
+      <td>1438.681196</td>
+      <td>8.042797e+06</td>
+      <td>9.976742e+06</td>
+      <td>4.995092e-09</td>
+      <td>1.116936e-08</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>91</th>
+      <td>28</td>
+      <td>28</td>
+      <td>forwardChaining</td>
+      <td>Naive</td>
+      <td>4971.885837</td>
+      <td>2036.643084</td>
+      <td>9.295035</td>
+      <td>2.795222</td>
+      <td>3607.275056</td>
+      <td>1634.270683</td>
+      <td>3.171884e+07</td>
+      <td>2.352857e+07</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>92</th>
+      <td>28</td>
+      <td>28</td>
+      <td>groupKFold</td>
+      <td>MLP</td>
+      <td>5538.128904</td>
+      <td>1137.772839</td>
+      <td>19.499177</td>
+      <td>9.031009</td>
+      <td>3945.138464</td>
+      <td>802.486902</td>
+      <td>3.403028e+07</td>
+      <td>1.643998e+07</td>
+      <td>7.944292e-75</td>
+      <td>1.776398e-74</td>
+    </tr>
+    <tr>
+      <th>93</th>
+      <td>28</td>
+      <td>28</td>
+      <td>groupKFold</td>
+      <td>Naive</td>
+      <td>4164.257908</td>
+      <td>434.250428</td>
+      <td>9.860619</td>
+      <td>0.641747</td>
+      <td>2688.539946</td>
+      <td>248.512187</td>
+      <td>1.953949e+07</td>
+      <td>4.112062e+06</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>94</th>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>MLP</td>
+      <td>4277.855341</td>
+      <td>3536.275646</td>
+      <td>15.335919</td>
+      <td>9.487559</td>
+      <td>3370.347256</td>
+      <td>2616.550433</td>
+      <td>3.037041e+07</td>
+      <td>4.305450e+07</td>
+      <td>5.128666e-60</td>
+      <td>1.146805e-59</td>
+    </tr>
+    <tr>
+      <th>95</th>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>Naive</td>
+      <td>3469.930397</td>
+      <td>3004.647400</td>
+      <td>8.898705</td>
+      <td>2.039403</td>
+      <td>2634.045296</td>
+      <td>2345.557393</td>
+      <td>2.165086e+07</td>
+      <td>2.796477e+07</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+<p>96 rows × 14 columns</p>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>H</th>
+      <th>lag</th>
+      <th>strategy</th>
+      <th>model</th>
+      <th>RMSE_mean</th>
+      <th>RMSE_std</th>
+      <th>MAPE_mean</th>
+      <th>MAPE_std</th>
+      <th>MAE_mean</th>
+      <th>MAE_std</th>
+      <th>MSE_mean</th>
+      <th>MSE_std</th>
+      <th>BDS_pvalue_h1_mean</th>
+      <th>BDS_pvalue_h1_std</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>7</td>
+      <td>21</td>
+      <td>forwardChaining</td>
+      <td>MLP</td>
+      <td>3304.735788</td>
+      <td>1724.185267</td>
+      <td>6.447154</td>
+      <td>2.702853</td>
+      <td>2487.851880</td>
+      <td>1473.684085</td>
+      <td>1.411868e+07</td>
+      <td>1.392024e+07</td>
+      <td>1.051449e-27</td>
+      <td>2.351111e-27</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>14</td>
+      <td>14</td>
+      <td>forwardChaining</td>
+      <td>MLP</td>
+      <td>4325.225612</td>
+      <td>2068.685501</td>
+      <td>8.568208</td>
+      <td>3.352288</td>
+      <td>3226.909063</td>
+      <td>1781.167888</td>
+      <td>2.401498e+07</td>
+      <td>2.222641e+07</td>
+      <td>1.839499e-30</td>
+      <td>4.113244e-30</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>21</td>
+      <td>21</td>
+      <td>forwardChaining</td>
+      <td>MLP</td>
+      <td>5563.765118</td>
+      <td>2769.103530</td>
+      <td>11.106507</td>
+      <td>3.784614</td>
+      <td>4256.811629</td>
+      <td>2264.862429</td>
+      <td>4.060633e+07</td>
+      <td>3.753079e+07</td>
+      <td>1.945328e-35</td>
+      <td>4.349885e-35</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>28</td>
+      <td>7</td>
+      <td>forwardChaining</td>
+      <td>MLP</td>
+      <td>5993.071143</td>
+      <td>3167.829588</td>
+      <td>10.314184</td>
+      <td>3.854461</td>
+      <td>4654.099303</td>
+      <td>2438.763985</td>
+      <td>4.828056e+07</td>
+      <td>4.246191e+07</td>
+      <td>1.455355e-51</td>
+      <td>3.254273e-51</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>lag</th>
+      <th>H</th>
+      <th>strategy</th>
+      <th>fold</th>
+      <th>split</th>
+      <th>model</th>
+      <th>step</th>
+      <th>MAE</th>
+      <th>MSE</th>
+      <th>RMSE</th>
+      <th>MAPE</th>
+      <th>BDS_pvalue_h1</th>
+      <th>BDS_n</th>
+      <th>n_samples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>21</td>
+      <td>7</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>MLP</td>
+      <td>0</td>
+      <td>13318.103267</td>
+      <td>1.998928e+08</td>
+      <td>14119.908565</td>
+      <td>12.661927</td>
+      <td>1.502245e-193</td>
+      <td>286</td>
+      <td>286</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>21</td>
+      <td>7</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>Naive</td>
+      <td>0</td>
+      <td>2879.509930</td>
+      <td>1.525268e+07</td>
+      <td>3771.614888</td>
+      <td>2.807957</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>286</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>14</td>
+      <td>14</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>MLP</td>
+      <td>0</td>
+      <td>7944.448994</td>
+      <td>8.438340e+07</td>
+      <td>9139.786769</td>
+      <td>7.488010</td>
+      <td>5.915728e-89</td>
+      <td>279</td>
+      <td>279</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>14</td>
+      <td>14</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>Naive</td>
+      <td>0</td>
+      <td>3965.981406</td>
+      <td>2.829460e+07</td>
+      <td>5098.421299</td>
+      <td>3.860757</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>279</td>
+    </tr>
+    <tr>
+      <th>46</th>
+      <td>21</td>
+      <td>21</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>MLP</td>
+      <td>0</td>
+      <td>8240.529584</td>
+      <td>9.426632e+07</td>
+      <td>9649.693455</td>
+      <td>7.762506</td>
+      <td>1.453909e-109</td>
+      <td>272</td>
+      <td>272</td>
+    </tr>
+    <tr>
+      <th>68</th>
+      <td>21</td>
+      <td>21</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>Naive</td>
+      <td>0</td>
+      <td>4738.615481</td>
+      <td>4.034124e+07</td>
+      <td>6078.677965</td>
+      <td>4.618201</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>272</td>
+    </tr>
+    <tr>
+      <th>90</th>
+      <td>7</td>
+      <td>28</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>MLP</td>
+      <td>0</td>
+      <td>6020.717680</td>
+      <td>6.194252e+07</td>
+      <td>7616.336092</td>
+      <td>5.854755</td>
+      <td>3.381218e-65</td>
+      <td>265</td>
+      <td>265</td>
+    </tr>
+    <tr>
+      <th>119</th>
+      <td>7</td>
+      <td>28</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>Naive</td>
+      <td>0</td>
+      <td>5454.289577</td>
+      <td>5.408397e+07</td>
+      <td>7009.465738</td>
+      <td>5.309258</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>265</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><h3 class="rubric" id="volatility">Volatility</h3>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>lag</th>
+      <th>H</th>
+      <th>strategy</th>
+      <th>model</th>
+      <th>RMSE_mean</th>
+      <th>RMSE_std</th>
+      <th>MAPE_mean</th>
+      <th>MAPE_std</th>
+      <th>MAE_mean</th>
+      <th>MAE_std</th>
+      <th>MSE_mean</th>
+      <th>MSE_std</th>
+      <th>BDS_pvalue_h1_mean</th>
+      <th>BDS_pvalue_h1_std</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>7</td>
+      <td>7</td>
+      <td>forwardChaining</td>
+      <td>MLP</td>
+      <td>0.062208</td>
+      <td>0.012214</td>
+      <td>9.562126</td>
+      <td>3.312443</td>
+      <td>0.046496</td>
+      <td>0.009474</td>
+      <td>0.004269</td>
+      <td>0.001569</td>
+      <td>2.102394e-01</td>
+      <td>2.870095e-01</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>7</td>
+      <td>7</td>
+      <td>forwardChaining</td>
+      <td>Naive</td>
+      <td>0.060207</td>
+      <td>0.011799</td>
+      <td>7.863174</td>
+      <td>1.340278</td>
+      <td>0.041130</td>
+      <td>0.008922</td>
+      <td>0.004055</td>
+      <td>0.001490</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>MLP</td>
+      <td>0.112639</td>
+      <td>0.032935</td>
+      <td>9.996956</td>
+      <td>0.799665</td>
+      <td>0.061765</td>
+      <td>0.007052</td>
+      <td>0.014267</td>
+      <td>0.007406</td>
+      <td>4.294571e-10</td>
+      <td>9.562374e-10</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>Naive</td>
+      <td>0.106361</td>
+      <td>0.030388</td>
+      <td>8.188570</td>
+      <td>0.609170</td>
+      <td>0.049132</td>
+      <td>0.002474</td>
+      <td>0.013174</td>
+      <td>0.006796</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>7</td>
+      <td>7</td>
+      <td>kFold</td>
+      <td>MLP</td>
+      <td>0.099595</td>
+      <td>0.071748</td>
+      <td>9.721572</td>
+      <td>2.651315</td>
+      <td>0.058437</td>
+      <td>0.027424</td>
+      <td>0.015101</td>
+      <td>0.021946</td>
+      <td>5.709386e-02</td>
+      <td>1.096475e-01</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>91</th>
+      <td>28</td>
+      <td>28</td>
+      <td>forwardChaining</td>
+      <td>Naive</td>
+      <td>0.125881</td>
+      <td>0.042953</td>
+      <td>17.953600</td>
+      <td>3.519048</td>
+      <td>0.097581</td>
+      <td>0.032015</td>
+      <td>0.019726</td>
+      <td>0.012907</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>92</th>
+      <td>28</td>
+      <td>28</td>
+      <td>groupKFold</td>
+      <td>MLP</td>
+      <td>0.204199</td>
+      <td>0.048285</td>
+      <td>20.536040</td>
+      <td>2.535095</td>
+      <td>0.126237</td>
+      <td>0.007530</td>
+      <td>0.046816</td>
+      <td>0.020906</td>
+      <td>2.944167e-41</td>
+      <td>6.583358e-41</td>
+    </tr>
+    <tr>
+      <th>93</th>
+      <td>28</td>
+      <td>28</td>
+      <td>groupKFold</td>
+      <td>Naive</td>
+      <td>0.222375</td>
+      <td>0.067755</td>
+      <td>20.799478</td>
+      <td>1.286751</td>
+      <td>0.129483</td>
+      <td>0.017325</td>
+      <td>0.060343</td>
+      <td>0.032820</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>94</th>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>MLP</td>
+      <td>0.182320</td>
+      <td>0.152419</td>
+      <td>20.208769</td>
+      <td>5.849466</td>
+      <td>0.124091</td>
+      <td>0.071995</td>
+      <td>0.053430</td>
+      <td>0.084762</td>
+      <td>8.435323e-16</td>
+      <td>1.685841e-15</td>
+    </tr>
+    <tr>
+      <th>95</th>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>Naive</td>
+      <td>0.202924</td>
+      <td>0.158006</td>
+      <td>22.626617</td>
+      <td>7.388874</td>
+      <td>0.133811</td>
+      <td>0.077186</td>
+      <td>0.069531</td>
+      <td>0.106256</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+<p>96 rows × 14 columns</p>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>H</th>
+      <th>lag</th>
+      <th>strategy</th>
+      <th>model</th>
+      <th>RMSE_mean</th>
+      <th>RMSE_std</th>
+      <th>MAPE_mean</th>
+      <th>MAPE_std</th>
+      <th>MAE_mean</th>
+      <th>MAE_std</th>
+      <th>MSE_mean</th>
+      <th>MSE_std</th>
+      <th>BDS_pvalue_h1_mean</th>
+      <th>BDS_pvalue_h1_std</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>7</td>
+      <td>7</td>
+      <td>forwardChaining</td>
+      <td>MLP</td>
+      <td>0.062208</td>
+      <td>0.012214</td>
+      <td>9.562126</td>
+      <td>3.312443</td>
+      <td>0.046496</td>
+      <td>0.009474</td>
+      <td>0.004269</td>
+      <td>0.001569</td>
+      <td>0.210239</td>
+      <td>0.287009</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>14</td>
+      <td>7</td>
+      <td>forwardChaining</td>
+      <td>MLP</td>
+      <td>0.085846</td>
+      <td>0.025279</td>
+      <td>13.986967</td>
+      <td>6.581875</td>
+      <td>0.065941</td>
+      <td>0.015327</td>
+      <td>0.008636</td>
+      <td>0.005295</td>
+      <td>0.047299</td>
+      <td>0.102266</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>21</td>
+      <td>7</td>
+      <td>forwardChaining</td>
+      <td>MLP</td>
+      <td>0.106552</td>
+      <td>0.028721</td>
+      <td>18.672511</td>
+      <td>9.695243</td>
+      <td>0.086303</td>
+      <td>0.022071</td>
+      <td>0.013324</td>
+      <td>0.006979</td>
+      <td>0.003915</td>
+      <td>0.008755</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>28</td>
+      <td>7</td>
+      <td>forwardChaining</td>
+      <td>MLP</td>
+      <td>0.126829</td>
+      <td>0.039239</td>
+      <td>23.509997</td>
+      <td>14.377726</td>
+      <td>0.105794</td>
+      <td>0.033111</td>
+      <td>0.019452</td>
+      <td>0.011177</td>
+      <td>0.013001</td>
+      <td>0.029072</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>lag</th>
+      <th>H</th>
+      <th>strategy</th>
+      <th>fold</th>
+      <th>split</th>
+      <th>model</th>
+      <th>step</th>
+      <th>MAE</th>
+      <th>MSE</th>
+      <th>RMSE</th>
+      <th>MAPE</th>
+      <th>BDS_pvalue_h1</th>
+      <th>BDS_n</th>
+      <th>n_samples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>7</td>
+      <td>7</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>MLP</td>
+      <td>0</td>
+      <td>0.046924</td>
+      <td>0.002949</td>
+      <td>0.054063</td>
+      <td>14.040336</td>
+      <td>7.376804e-51</td>
+      <td>286</td>
+      <td>286</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>7</td>
+      <td>7</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>Naive</td>
+      <td>0</td>
+      <td>0.024069</td>
+      <td>0.001345</td>
+      <td>0.035115</td>
+      <td>6.404540</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>286</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>7</td>
+      <td>14</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>MLP</td>
+      <td>0</td>
+      <td>0.056703</td>
+      <td>0.004567</td>
+      <td>0.065903</td>
+      <td>17.225611</td>
+      <td>1.484181e-106</td>
+      <td>279</td>
+      <td>279</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>7</td>
+      <td>14</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>Naive</td>
+      <td>0</td>
+      <td>0.035218</td>
+      <td>0.002782</td>
+      <td>0.049859</td>
+      <td>9.421313</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>279</td>
+    </tr>
+    <tr>
+      <th>46</th>
+      <td>7</td>
+      <td>21</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>MLP</td>
+      <td>0</td>
+      <td>0.075202</td>
+      <td>0.008142</td>
+      <td>0.086403</td>
+      <td>23.343300</td>
+      <td>4.143251e-142</td>
+      <td>272</td>
+      <td>272</td>
+    </tr>
+    <tr>
+      <th>68</th>
+      <td>7</td>
+      <td>21</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>Naive</td>
+      <td>0</td>
+      <td>0.044854</td>
+      <td>0.004303</td>
+      <td>0.061798</td>
+      <td>12.067999</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>272</td>
+    </tr>
+    <tr>
+      <th>90</th>
+      <td>7</td>
+      <td>28</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>MLP</td>
+      <td>0</td>
+      <td>0.067454</td>
+      <td>0.007710</td>
+      <td>0.080122</td>
+      <td>20.365998</td>
+      <td>9.730477e-04</td>
+      <td>265</td>
+      <td>265</td>
+    </tr>
+    <tr>
+      <th>119</th>
+      <td>7</td>
+      <td>28</td>
+      <td>forwardChaining</td>
+      <td>0</td>
+      <td>holdout</td>
+      <td>Naive</td>
+      <td>0</td>
+      <td>0.052908</td>
+      <td>0.005583</td>
+      <td>0.070700</td>
+      <td>14.358999</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>265</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<section id="interpretacion-de-los-resultados">
+<h3>Interpretación de los resultados<a class="headerlink" href="#interpretacion-de-los-resultados" title="Link to this heading">#</a></h3>
+<p><strong>Estrategias.</strong> En precio, K-Fold obtuvo el menor RMSE medio (3.562,57), frente a Group K-Fold (4.343,41) y Forward Chaining (5.344,18). En volatilidad, Forward Chaining obtuvo el menor RMSE medio (0,1009). Se mantiene Forward Chaining para seleccionar modelos finales porque no entrena con datos posteriores a la validación.</p>
+<p><strong>Ventanas seleccionadas.</strong> Para precio, los lags elegidos son 21, 14, 21 y 7 para horizontes de 7, 14, 21 y 28 días, respectivamente. Para volatilidad, siete lags resultaron preferibles en todos los horizontes. Los RMSE de validación aumentan con el horizonte.</p>
+<p><strong>Hold-out.</strong> En los ocho modelos finales, persistencia obtiene menor RMSE que la MLP. Para precio, por ejemplo, a siete días el RMSE es 14.119,91 frente a 3.771,61 USDT; para volatilidad es 0,054063 frente a 0,035115. Por tanto, la complejidad adicional no aporta una mejora fuera de muestra en estos experimentos.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="2_architecture_search.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">2. Búsqueda de arquitectura</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="4_residual_analysis.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">4. Diagnóstico de residuos y conclusiones</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#auditoria-de-particiones">3.1 Auditoría de particiones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entrenar-las-48-combinaciones-por-objetivo">3.2 Entrenar las 48 combinaciones por objetivo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-y-hold-out">3.3 Comparación y hold-out</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-los-resultados">Interpretación de los resultados</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Carlos Romero y Camilo Mujica
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

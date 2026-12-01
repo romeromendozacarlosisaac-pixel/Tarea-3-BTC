@@ -1,0 +1,2004 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2. Búsqueda de arquitectura &#8212; Pronóstico de Bitcoin con Deep Learning</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '2_architecture_search';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="3. Entrenamiento, validación y prueba" href="3_model_training.html" />
+    <link rel="prev" title="1. Exploración y preprocesamiento" href="1_eda.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Pronóstico de Bitcoin con Deep Learning</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Pronóstico de Bitcoin con Deep Learning
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_eda.html">1. Exploración y preprocesamiento</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">2. Búsqueda de arquitectura</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_model_training.html">3. Entrenamiento, validación y prueba</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4_residual_analysis.html">4. Diagnóstico de residuos y conclusiones</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/2_architecture_search.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>2. Búsqueda de arquitectura</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#construccion-y-seleccion">2.1 Construcción y selección</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#top-5-top-3-y-efectos-de-arquitectura">2.2 Top-5, Top-3 y efectos de arquitectura</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-los-resultados">Interpretación de los resultados</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="busqueda-de-arquitectura">
+<h1>2. Búsqueda de arquitectura<a class="headerlink" href="#busqueda-de-arquitectura" title="Link to this heading">#</a></h1>
+<p>Se usa MLP Keras con activación ReLU, salida lineal H, Adam, MSE y early stopping. Las capas ocultas tienen 32, 64, 128 o 256 unidades; para 1–3 capas se prueban todas las máscaras de dropout 0.5. La búsqueda representativa (L=14, H=14) evalúa 584 candidatos por objetivo. Activar EXHAUSTIVE para evaluar todos los pares. Se reutiliza la topología por costo y comparabilidad; no se afirma óptimo por cada par.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="n">ROOT</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'src'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">ROOT</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">parent</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'src'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">(),</span> <span class="s1">'Abra Jupyter desde la raíz o notebooks/'</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ROOT</span><span class="p">))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span><span class="p">,</span> <span class="n">Image</span><span class="p">,</span> <span class="n">Markdown</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span> <span class="k">as</span> <span class="n">p</span>
+<span class="n">DEMO</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># True = prueba sintética; nunca confundir con datos de mercado</span>
+<span class="n">WORK</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'demo'</span> <span class="k">if</span> <span class="n">DEMO</span> <span class="k">else</span> <span class="n">ROOT</span>
+<span class="n">TARGETS</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'Close'</span><span class="p">,</span> <span class="s1">'Volatility'</span><span class="p">)</span>
+
+<span class="n">EXHAUSTIVE</span> <span class="o">=</span> <span class="kc">False</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="construccion-y-seleccion">
+<h2>2.1 Construcción y selección<a class="headerlink" href="#construccion-y-seleccion" title="Link to this heading">#</a></h2>
+<p>La búsqueda usa el último fold causal disponible, scalers ajustados con train y una época restaurada por RMSE de validación. Se prioriza gap relativo inferior al 15%; si ninguno cumple, menor RMSE con advertencia en balanced. El hold-out permanece sin evaluar hasta seleccionar modelos finales.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">WORK</span><span class="p">,</span> <span class="n">smoke</span><span class="o">=</span><span class="n">DEMO</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">TARGETS</span><span class="p">:</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">WORK</span><span class="p">,</span><span class="n">df</span><span class="p">,</span><span class="n">target</span><span class="p">,</span><span class="n">smoke</span><span class="o">=</span><span class="n">DEMO</span><span class="p">,</span><span class="n">exhaustive</span><span class="o">=</span><span class="n">EXHAUSTIVE</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>WARNING:tensorflow:From site-packages/keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Interpretación.</strong> La búsqueda representativa evalúa 584 candidatos por objetivo con L=H=14. El aviso de TensorFlow corresponde a una función obsoleta y no impidió obtener los resultados.</p>
+</section>
+<section id="top-5-top-3-y-efectos-de-arquitectura">
+<h2>2.2 Top-5, Top-3 y efectos de arquitectura<a class="headerlink" href="#top-5-top-3-y-efectos-de-arquitectura" title="Link to this heading">#</a></h2>
+<p>Compare el error de validación y el gap entre profundidades, ancho y número de capas con dropout. Las asociaciones son descriptivas y no garantizan causalidad. En búsqueda representativa, la misma topología se reutiliza en las 16 configuraciones.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">TARGETS</span><span class="p">:</span>
+    <span class="n">prefix</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">target</span> <span class="o">==</span> <span class="s2">"Close"</span> <span class="k">else</span> <span class="s2">"volatility_"</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="sa">f</span><span class="s2">"### </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">WORK</span><span class="o">/</span><span class="s2">"results"</span><span class="o">/</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">top5_lag14_h14.csv"</span><span class="p">))</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">Image</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">WORK</span><span class="o">/</span><span class="s2">"notebooks/figs"</span><span class="o">/</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">top3_lag14_h14.png"</span><span class="p">)))</span>
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"layers"</span><span class="p">,</span><span class="s2">"width"</span><span class="p">,</span><span class="s2">"dropout_count"</span><span class="p">):</span>
+        <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">WORK</span><span class="o">/</span><span class="s2">"results"</span><span class="o">/</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">architecture_effect_14_14_</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">,</span><span class="n">header</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]))</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">WORK</span><span class="o">/</span><span class="s2">"results"</span><span class="o">/</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">best_architectures.csv"</span><span class="p">)[[</span><span class="s2">"lag"</span><span class="p">,</span><span class="s2">"H"</span><span class="p">,</span><span class="s2">"arquitectura"</span><span class="p">,</span><span class="s2">"dropout_mask"</span><span class="p">,</span><span class="s2">"source_lag"</span><span class="p">,</span><span class="s2">"source_H"</span><span class="p">,</span><span class="s2">"balanced"</span><span class="p">]])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<h3 class="rubric" id="close">Close</h3>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>id</th>
+      <th>arquitectura</th>
+      <th>dropout_mask</th>
+      <th>layers</th>
+      <th>width</th>
+      <th>dropout_count</th>
+      <th>best_val_rmse</th>
+      <th>train_rmse</th>
+      <th>last_train_rmse_scaled</th>
+      <th>gap</th>
+      <th>gap_ratio</th>
+      <th>best_epoch</th>
+      <th>holdout_rmse</th>
+      <th>balanced</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>537</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>3</td>
+      <td>170.666667</td>
+      <td>1</td>
+      <td>5684.773470</td>
+      <td>5555.956879</td>
+      <td>0.343350</td>
+      <td>128.816590</td>
+      <td>0.022660</td>
+      <td>11</td>
+      <td>NaN</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>505</td>
+      <td>[256, 64, 128]</td>
+      <td>[false, false, true]</td>
+      <td>3</td>
+      <td>149.333333</td>
+      <td>1</td>
+      <td>5691.409212</td>
+      <td>6278.984446</td>
+      <td>0.631891</td>
+      <td>587.575234</td>
+      <td>0.103239</td>
+      <td>9</td>
+      <td>NaN</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>384</td>
+      <td>[128, 64, 256]</td>
+      <td>[false, false, false]</td>
+      <td>3</td>
+      <td>149.333333</td>
+      <td>0</td>
+      <td>5698.001727</td>
+      <td>5297.826653</td>
+      <td>0.223236</td>
+      <td>400.175073</td>
+      <td>0.070231</td>
+      <td>16</td>
+      <td>NaN</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>289</td>
+      <td>[64, 128, 256]</td>
+      <td>[false, false, true]</td>
+      <td>3</td>
+      <td>149.333333</td>
+      <td>1</td>
+      <td>5706.552548</td>
+      <td>5088.532106</td>
+      <td>0.268250</td>
+      <td>618.020443</td>
+      <td>0.108300</td>
+      <td>14</td>
+      <td>NaN</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>562</td>
+      <td>[256, 256, 64]</td>
+      <td>[false, true, false]</td>
+      <td>3</td>
+      <td>192.000000</td>
+      <td>1</td>
+      <td>5715.948509</td>
+      <td>5021.791423</td>
+      <td>0.262207</td>
+      <td>694.157086</td>
+      <td>0.121442</td>
+      <td>17</td>
+      <td>NaN</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="_images/5e8c073f0d2a9d0f10ab9d6051e918f4ecbc9e1f627f9c21f1464a6ac324bc2a.png" src="_images/5e8c073f0d2a9d0f10ab9d6051e918f4ecbc9e1f627f9c21f1464a6ac324bc2a.png" />
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead tr th {
+        text-align: left;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Unnamed: 0_level_0</th>
+      <th colspan="3" halign="left">best_val_rmse</th>
+      <th colspan="3" halign="left">gap_ratio</th>
+    </tr>
+    <tr>
+      <th></th>
+      <th>Unnamed: 0_level_1</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>min</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>min</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>layers</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>8348.800342</td>
+      <td>7647.401369</td>
+      <td>6885.994321</td>
+      <td>0.530012</td>
+      <td>0.535600</td>
+      <td>0.453379</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2</td>
+      <td>10000.312568</td>
+      <td>8788.074198</td>
+      <td>5739.031011</td>
+      <td>0.505146</td>
+      <td>0.505845</td>
+      <td>0.195692</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>3</td>
+      <td>13199.096278</td>
+      <td>11716.349111</td>
+      <td>5587.744356</td>
+      <td>0.519892</td>
+      <td>0.565728</td>
+      <td>0.002552</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead tr th {
+        text-align: left;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Unnamed: 0_level_0</th>
+      <th colspan="3" halign="left">best_val_rmse</th>
+      <th colspan="3" halign="left">gap_ratio</th>
+    </tr>
+    <tr>
+      <th></th>
+      <th>Unnamed: 0_level_1</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>min</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>min</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>width</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>32.0</td>
+      <td>16072.200761</td>
+      <td>14750.974213</td>
+      <td>7451.210502</td>
+      <td>0.642047</td>
+      <td>0.634857</td>
+      <td>0.541015</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>42.666666666666664</td>
+      <td>17242.498458</td>
+      <td>15398.135026</td>
+      <td>8034.258634</td>
+      <td>0.634768</td>
+      <td>0.639457</td>
+      <td>0.399839</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>48.0</td>
+      <td>12742.282213</td>
+      <td>12306.444681</td>
+      <td>7237.086895</td>
+      <td>0.597913</td>
+      <td>0.595476</td>
+      <td>0.498580</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>53.333333333333336</td>
+      <td>16693.415786</td>
+      <td>14735.032490</td>
+      <td>6896.485713</td>
+      <td>0.622529</td>
+      <td>0.623745</td>
+      <td>0.378639</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>64.0</td>
+      <td>15223.127312</td>
+      <td>13589.021343</td>
+      <td>7423.050326</td>
+      <td>0.605513</td>
+      <td>0.629731</td>
+      <td>0.363277</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>74.66666666666667</td>
+      <td>15131.070022</td>
+      <td>14466.416413</td>
+      <td>7978.953834</td>
+      <td>0.585075</td>
+      <td>0.621391</td>
+      <td>0.194259</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>80.0</td>
+      <td>11109.577899</td>
+      <td>9981.535775</td>
+      <td>8274.080518</td>
+      <td>0.574474</td>
+      <td>0.576527</td>
+      <td>0.464231</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>85.33333333333333</td>
+      <td>13618.311787</td>
+      <td>11516.362633</td>
+      <td>7848.525665</td>
+      <td>0.584307</td>
+      <td>0.565734</td>
+      <td>0.462635</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>96.0</td>
+      <td>12809.911684</td>
+      <td>12743.186438</td>
+      <td>6682.159391</td>
+      <td>0.546574</td>
+      <td>0.536686</td>
+      <td>0.238233</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>106.66666666666667</td>
+      <td>14233.472209</td>
+      <td>12895.522684</td>
+      <td>6280.312666</td>
+      <td>0.577140</td>
+      <td>0.607992</td>
+      <td>0.307636</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>117.33333333333333</td>
+      <td>13595.025284</td>
+      <td>12869.522911</td>
+      <td>6563.834588</td>
+      <td>0.556194</td>
+      <td>0.582765</td>
+      <td>0.166528</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>128.0</td>
+      <td>11785.390260</td>
+      <td>9856.031310</td>
+      <td>5862.903403</td>
+      <td>0.515800</td>
+      <td>0.545856</td>
+      <td>0.131022</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>138.66666666666666</td>
+      <td>12520.597223</td>
+      <td>9690.977302</td>
+      <td>5960.445667</td>
+      <td>0.487946</td>
+      <td>0.499232</td>
+      <td>0.010696</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>144.0</td>
+      <td>10038.022439</td>
+      <td>10061.672544</td>
+      <td>6780.991259</td>
+      <td>0.493383</td>
+      <td>0.499262</td>
+      <td>0.259534</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>149.33333333333334</td>
+      <td>11379.723262</td>
+      <td>9916.303255</td>
+      <td>5691.409212</td>
+      <td>0.464114</td>
+      <td>0.496723</td>
+      <td>0.034305</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>160.0</td>
+      <td>8196.156174</td>
+      <td>7209.860292</td>
+      <td>6046.565663</td>
+      <td>0.413224</td>
+      <td>0.417260</td>
+      <td>0.300588</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>170.66666666666666</td>
+      <td>10222.749856</td>
+      <td>7677.231022</td>
+      <td>5684.773470</td>
+      <td>0.392985</td>
+      <td>0.401189</td>
+      <td>0.007818</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>181.33333333333334</td>
+      <td>12193.078691</td>
+      <td>9360.005094</td>
+      <td>6169.380990</td>
+      <td>0.455118</td>
+      <td>0.435961</td>
+      <td>0.118147</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>192.0</td>
+      <td>9137.909283</td>
+      <td>6859.403063</td>
+      <td>5659.360663</td>
+      <td>0.382015</td>
+      <td>0.386805</td>
+      <td>0.002552</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>213.33333333333334</td>
+      <td>7900.902132</td>
+      <td>6767.140648</td>
+      <td>5653.294612</td>
+      <td>0.322465</td>
+      <td>0.305281</td>
+      <td>0.006428</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>256.0</td>
+      <td>6872.646959</td>
+      <td>6448.485344</td>
+      <td>5587.744356</td>
+      <td>0.309573</td>
+      <td>0.341666</td>
+      <td>0.003848</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead tr th {
+        text-align: left;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Unnamed: 0_level_0</th>
+      <th colspan="3" halign="left">best_val_rmse</th>
+      <th colspan="3" halign="left">gap_ratio</th>
+    </tr>
+    <tr>
+      <th></th>
+      <th>Unnamed: 0_level_1</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>min</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>min</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>dropout_count</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0</td>
+      <td>7961.107332</td>
+      <td>7938.933122</td>
+      <td>5653.294612</td>
+      <td>0.477338</td>
+      <td>0.492998</td>
+      <td>0.070231</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>10492.132309</td>
+      <td>9781.649974</td>
+      <td>5587.744356</td>
+      <td>0.480563</td>
+      <td>0.509617</td>
+      <td>0.006428</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2</td>
+      <td>14802.946107</td>
+      <td>14085.079821</td>
+      <td>5722.492417</td>
+      <td>0.547240</td>
+      <td>0.596216</td>
+      <td>0.003848</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>3</td>
+      <td>20699.933268</td>
+      <td>20485.804603</td>
+      <td>6552.414931</td>
+      <td>0.613490</td>
+      <td>0.650616</td>
+      <td>0.002552</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>lag</th>
+      <th>H</th>
+      <th>arquitectura</th>
+      <th>dropout_mask</th>
+      <th>source_lag</th>
+      <th>source_H</th>
+      <th>balanced</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>7</td>
+      <td>7</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>7</td>
+      <td>14</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>7</td>
+      <td>21</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>7</td>
+      <td>28</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>14</td>
+      <td>7</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>14</td>
+      <td>14</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>14</td>
+      <td>21</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>14</td>
+      <td>28</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>21</td>
+      <td>7</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>21</td>
+      <td>14</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>21</td>
+      <td>21</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>21</td>
+      <td>28</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>28</td>
+      <td>7</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>28</td>
+      <td>14</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>28</td>
+      <td>21</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>28</td>
+      <td>28</td>
+      <td>[256, 128, 128]</td>
+      <td>[false, false, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><h3 class="rubric" id="volatility">Volatility</h3>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>id</th>
+      <th>arquitectura</th>
+      <th>dropout_mask</th>
+      <th>layers</th>
+      <th>width</th>
+      <th>dropout_count</th>
+      <th>best_val_rmse</th>
+      <th>train_rmse</th>
+      <th>last_train_rmse_scaled</th>
+      <th>gap</th>
+      <th>gap_ratio</th>
+      <th>best_epoch</th>
+      <th>holdout_rmse</th>
+      <th>balanced</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>323</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>3</td>
+      <td>192.000000</td>
+      <td>2</td>
+      <td>0.063713</td>
+      <td>0.139113</td>
+      <td>0.537013</td>
+      <td>0.075400</td>
+      <td>1.183440</td>
+      <td>18</td>
+      <td>NaN</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>322</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, false]</td>
+      <td>3</td>
+      <td>192.000000</td>
+      <td>1</td>
+      <td>0.064152</td>
+      <td>0.132305</td>
+      <td>0.519109</td>
+      <td>0.068153</td>
+      <td>1.062376</td>
+      <td>25</td>
+      <td>NaN</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>417</td>
+      <td>[128, 128, 256]</td>
+      <td>[false, false, true]</td>
+      <td>3</td>
+      <td>170.666667</td>
+      <td>1</td>
+      <td>0.064415</td>
+      <td>0.133870</td>
+      <td>0.518412</td>
+      <td>0.069454</td>
+      <td>1.078226</td>
+      <td>26</td>
+      <td>NaN</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>295</td>
+      <td>[64, 128, 256]</td>
+      <td>[true, true, true]</td>
+      <td>3</td>
+      <td>149.333333</td>
+      <td>3</td>
+      <td>0.064469</td>
+      <td>0.154049</td>
+      <td>0.579908</td>
+      <td>0.089580</td>
+      <td>1.389503</td>
+      <td>20</td>
+      <td>NaN</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>315</td>
+      <td>[64, 256, 128]</td>
+      <td>[false, true, true]</td>
+      <td>3</td>
+      <td>149.333333</td>
+      <td>2</td>
+      <td>0.064480</td>
+      <td>0.135707</td>
+      <td>0.563844</td>
+      <td>0.071227</td>
+      <td>1.104630</td>
+      <td>19</td>
+      <td>NaN</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="_images/75f45f9c02e4185f8cabeb41e6a867265a34ffe254bea03760af003d5a75eae6.png" src="_images/75f45f9c02e4185f8cabeb41e6a867265a34ffe254bea03760af003d5a75eae6.png" />
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead tr th {
+        text-align: left;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Unnamed: 0_level_0</th>
+      <th colspan="3" halign="left">best_val_rmse</th>
+      <th colspan="3" halign="left">gap_ratio</th>
+    </tr>
+    <tr>
+      <th></th>
+      <th>Unnamed: 0_level_1</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>min</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>min</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>layers</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>0.073466</td>
+      <td>0.073631</td>
+      <td>0.072067</td>
+      <td>0.838448</td>
+      <td>0.824076</td>
+      <td>0.791795</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2</td>
+      <td>0.070253</td>
+      <td>0.069806</td>
+      <td>0.066416</td>
+      <td>0.947033</td>
+      <td>0.944591</td>
+      <td>0.798827</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>3</td>
+      <td>0.068186</td>
+      <td>0.067740</td>
+      <td>0.063713</td>
+      <td>1.115260</td>
+      <td>1.089398</td>
+      <td>0.797190</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead tr th {
+        text-align: left;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Unnamed: 0_level_0</th>
+      <th colspan="3" halign="left">best_val_rmse</th>
+      <th colspan="3" halign="left">gap_ratio</th>
+    </tr>
+    <tr>
+      <th></th>
+      <th>Unnamed: 0_level_1</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>min</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>min</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>width</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>32.0</td>
+      <td>0.070519</td>
+      <td>0.070843</td>
+      <td>0.067097</td>
+      <td>1.022131</td>
+      <td>1.000377</td>
+      <td>0.814156</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>42.666666666666664</td>
+      <td>0.069318</td>
+      <td>0.069322</td>
+      <td>0.066630</td>
+      <td>1.094878</td>
+      <td>1.127734</td>
+      <td>0.820999</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>48.0</td>
+      <td>0.070421</td>
+      <td>0.070542</td>
+      <td>0.068185</td>
+      <td>0.960463</td>
+      <td>0.941406</td>
+      <td>0.814504</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>53.333333333333336</td>
+      <td>0.069467</td>
+      <td>0.069225</td>
+      <td>0.065413</td>
+      <td>1.061196</td>
+      <td>1.052306</td>
+      <td>0.829294</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>64.0</td>
+      <td>0.069605</td>
+      <td>0.068804</td>
+      <td>0.066059</td>
+      <td>1.076105</td>
+      <td>1.032854</td>
+      <td>0.797190</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>74.66666666666667</td>
+      <td>0.069064</td>
+      <td>0.068814</td>
+      <td>0.065881</td>
+      <td>1.093048</td>
+      <td>1.076145</td>
+      <td>0.823283</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>80.0</td>
+      <td>0.070791</td>
+      <td>0.070343</td>
+      <td>0.067115</td>
+      <td>0.961770</td>
+      <td>0.906005</td>
+      <td>0.812995</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>85.33333333333333</td>
+      <td>0.068106</td>
+      <td>0.067816</td>
+      <td>0.065038</td>
+      <td>1.075251</td>
+      <td>1.060698</td>
+      <td>0.833480</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>96.0</td>
+      <td>0.069302</td>
+      <td>0.069073</td>
+      <td>0.065645</td>
+      <td>1.047082</td>
+      <td>1.018035</td>
+      <td>0.818532</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>106.66666666666667</td>
+      <td>0.068236</td>
+      <td>0.067736</td>
+      <td>0.065118</td>
+      <td>1.122019</td>
+      <td>1.073261</td>
+      <td>0.829841</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>117.33333333333333</td>
+      <td>0.068642</td>
+      <td>0.068281</td>
+      <td>0.064964</td>
+      <td>1.163679</td>
+      <td>1.144790</td>
+      <td>0.809222</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>128.0</td>
+      <td>0.067894</td>
+      <td>0.067447</td>
+      <td>0.065147</td>
+      <td>1.089616</td>
+      <td>1.059251</td>
+      <td>0.806352</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>138.66666666666666</td>
+      <td>0.068220</td>
+      <td>0.067653</td>
+      <td>0.065117</td>
+      <td>1.122956</td>
+      <td>1.054414</td>
+      <td>0.856147</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>144.0</td>
+      <td>0.070837</td>
+      <td>0.071122</td>
+      <td>0.066416</td>
+      <td>0.974140</td>
+      <td>0.921532</td>
+      <td>0.798827</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>149.33333333333334</td>
+      <td>0.066904</td>
+      <td>0.066690</td>
+      <td>0.064469</td>
+      <td>1.123843</td>
+      <td>1.099856</td>
+      <td>0.903507</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>160.0</td>
+      <td>0.069926</td>
+      <td>0.069144</td>
+      <td>0.067742</td>
+      <td>0.948956</td>
+      <td>0.937766</td>
+      <td>0.851902</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>170.66666666666666</td>
+      <td>0.066948</td>
+      <td>0.066999</td>
+      <td>0.064415</td>
+      <td>1.098947</td>
+      <td>1.076395</td>
+      <td>0.939594</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>181.33333333333334</td>
+      <td>0.068156</td>
+      <td>0.068046</td>
+      <td>0.065522</td>
+      <td>1.137170</td>
+      <td>1.076970</td>
+      <td>0.878438</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>192.0</td>
+      <td>0.067441</td>
+      <td>0.067515</td>
+      <td>0.063713</td>
+      <td>1.092287</td>
+      <td>1.053942</td>
+      <td>0.879982</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>213.33333333333334</td>
+      <td>0.067291</td>
+      <td>0.067212</td>
+      <td>0.065434</td>
+      <td>1.119612</td>
+      <td>1.095211</td>
+      <td>0.953893</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>256.0</td>
+      <td>0.068370</td>
+      <td>0.068027</td>
+      <td>0.065414</td>
+      <td>1.027566</td>
+      <td>1.015273</td>
+      <td>0.791795</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead tr th {
+        text-align: left;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Unnamed: 0_level_0</th>
+      <th colspan="3" halign="left">best_val_rmse</th>
+      <th colspan="3" halign="left">gap_ratio</th>
+    </tr>
+    <tr>
+      <th></th>
+      <th>Unnamed: 0_level_1</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>min</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>min</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>dropout_count</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0</td>
+      <td>0.071122</td>
+      <td>0.071729</td>
+      <td>0.065380</td>
+      <td>0.886921</td>
+      <td>0.873801</td>
+      <td>0.791795</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>0.068633</td>
+      <td>0.068440</td>
+      <td>0.064152</td>
+      <td>1.036278</td>
+      <td>1.001349</td>
+      <td>0.798827</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2</td>
+      <td>0.067579</td>
+      <td>0.067472</td>
+      <td>0.063713</td>
+      <td>1.170890</td>
+      <td>1.141757</td>
+      <td>0.945927</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>3</td>
+      <td>0.067435</td>
+      <td>0.067129</td>
+      <td>0.064469</td>
+      <td>1.312704</td>
+      <td>1.290184</td>
+      <td>1.045049</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>lag</th>
+      <th>H</th>
+      <th>arquitectura</th>
+      <th>dropout_mask</th>
+      <th>source_lag</th>
+      <th>source_H</th>
+      <th>balanced</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>7</td>
+      <td>7</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>7</td>
+      <td>14</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>7</td>
+      <td>21</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>7</td>
+      <td>28</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>14</td>
+      <td>7</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>14</td>
+      <td>14</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>14</td>
+      <td>21</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>14</td>
+      <td>28</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>21</td>
+      <td>7</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>21</td>
+      <td>14</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>21</td>
+      <td>21</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>21</td>
+      <td>28</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>28</td>
+      <td>7</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>28</td>
+      <td>14</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>28</td>
+      <td>21</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>28</td>
+      <td>28</td>
+      <td>[64, 256, 256]</td>
+      <td>[false, true, true]</td>
+      <td>14</td>
+      <td>14</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<section id="interpretacion-de-los-resultados">
+<h3>Interpretación de los resultados<a class="headerlink" href="#interpretacion-de-los-resultados" title="Link to this heading">#</a></h3>
+<p><strong>Precio.</strong> Se seleccionó la arquitectura 256–128–128 con dropout en la tercera capa. Alcanzó RMSE de validación de 5.684,77 USDT y gap de 2,27%, cumpliendo el criterio de balance. Las cinco primeras alternativas tienen tres capas, aunque el RMSE medio de todas las arquitecturas aumenta con la profundidad.</p>
+<p><strong>Volatilidad.</strong> La arquitectura 64–256–256 con dropout en las dos últimas capas obtuvo RMSE de validación de 0,063713 y gap de 118,34%. Ningún candidato cumplió el umbral de 15%; se aplicó el criterio alternativo de menor RMSE. El error de entrenamiento supera al de validación, por lo que el gap no demuestra sobreajuste convencional.</p>
+<p><strong>Profundidad, ancho y regularización.</strong> Para precio, mayor ancho se asocia en general con menor error, mientras que más capas con dropout elevan el RMSE promedio. Para volatilidad, mayor profundidad y dropout reducen moderadamente el RMSE medio, pero incrementan el gap. Son asociaciones descriptivas, no efectos causales.</p>
+<p><strong>Reutilización.</strong> Las topologías elegidas se mantienen en los 16 pares de ventanas de cada objetivo. Esto reduce el costo computacional, pero no demuestra optimalidad individual por par. El hold-out no se usó en esta búsqueda.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="1_eda.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">1. Exploración y preprocesamiento</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="3_model_training.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">3. Entrenamiento, validación y prueba</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#construccion-y-seleccion">2.1 Construcción y selección</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#top-5-top-3-y-efectos-de-arquitectura">2.2 Top-5, Top-3 y efectos de arquitectura</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-los-resultados">Interpretación de los resultados</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Carlos Romero y Camilo Mujica
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

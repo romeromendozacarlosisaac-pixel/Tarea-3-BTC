@@ -1,0 +1,5 @@
+title: Pronóstico de Bitcoin con Deep Learning
+author: Carlos Romero y Camilo Mujica
+execute:
+  execute_notebooks: "off"
+only_build_toc_files: true

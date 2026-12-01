@@ -1,0 +1,961 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4. Diagnóstico de residuos y conclusiones &#8212; Pronóstico de Bitcoin con Deep Learning</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '4_residual_analysis';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="3. Entrenamiento, validación y prueba" href="3_model_training.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Pronóstico de Bitcoin con Deep Learning</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Pronóstico de Bitcoin con Deep Learning
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_eda.html">1. Exploración y preprocesamiento</a></li>
+<li class="toctree-l1"><a class="reference internal" href="2_architecture_search.html">2. Búsqueda de arquitectura</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_model_training.html">3. Entrenamiento, validación y prueba</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">4. Diagnóstico de residuos y conclusiones</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/4_residual_analysis.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4. Diagnóstico de residuos y conclusiones</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generar-todas-las-figuras-y-discusion-de-resultados">4.1 Generar todas las figuras y discusión de resultados</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#residuos-y-comparacion-por-estrategia">4.2 Residuos y comparación por estrategia</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-y-conclusion">Interpretación y conclusión</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="diagnostico-de-residuos-y-conclusiones">
+<h1>4. Diagnóstico de residuos y conclusiones<a class="headerlink" href="#diagnostico-de-residuos-y-conclusiones" title="Link to this heading">#</a></h1>
+<p>Residuo e = observado − predicho. Se aplica BDS dimensión 2 al primer paso; H0: iid. Un p-valor menor o igual a 0.05 rechaza iid. No rechazar no prueba independencia. Si hay huecos se usa el tramo más largo, registrando BDS_n. El promedio de p-valores no es un test combinado. Se complementa con ACF y Ljung–Box en hold-out.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="n">ROOT</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'src'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">ROOT</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">.</span><span class="n">parent</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'src'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">(),</span> <span class="s1">'Abra Jupyter desde la raíz o notebooks/'</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ROOT</span><span class="p">))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span><span class="p">,</span> <span class="n">Image</span><span class="p">,</span> <span class="n">Markdown</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span> <span class="k">as</span> <span class="n">p</span>
+<span class="n">DEMO</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># True = prueba sintética; nunca confundir con datos de mercado</span>
+<span class="n">WORK</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'demo'</span> <span class="k">if</span> <span class="n">DEMO</span> <span class="k">else</span> <span class="n">ROOT</span>
+<span class="n">TARGETS</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'Close'</span><span class="p">,</span> <span class="s1">'Volatility'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="generar-todas-las-figuras-y-discusion-de-resultados">
+<h2>4.1 Generar todas las figuras y discusión de resultados<a class="headerlink" href="#generar-todas-las-figuras-y-discusion-de-resultados" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">TARGETS</span><span class="p">:</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">diagnostics</span><span class="p">(</span><span class="n">WORK</span><span class="p">,</span><span class="n">target</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="residuos-y-comparacion-por-estrategia">
+<h2>4.2 Residuos y comparación por estrategia<a class="headerlink" href="#residuos-y-comparacion-por-estrategia" title="Link to this heading">#</a></h2>
+<p>Para cada par se exportan figuras de mejor, mediano y peor fold y RMSE por paso. Solo el modelo seleccionado por horizonte tiene predicción de hold-out; en los otros lags se muestra el real para contexto. Las curvas usan h=1 para evitar superponer múltiples predicciones de una misma fecha; el CSV conserva todos los pasos.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">TARGETS</span><span class="p">:</span>
+    <span class="n">prefix</span><span class="o">=</span><span class="s2">""</span> <span class="k">if</span> <span class="n">target</span><span class="o">==</span><span class="s2">"Close"</span> <span class="k">else</span> <span class="s2">"volatility_"</span>
+    <span class="n">r</span><span class="o">=</span><span class="n">WORK</span><span class="o">/</span><span class="s2">"results"</span><span class="p">;</span> <span class="n">f</span><span class="o">=</span><span class="n">WORK</span><span class="o">/</span><span class="s2">"notebooks/figs"</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="sa">f</span><span class="s2">"### </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">r</span><span class="o">/</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">holdout_residual_diagnostics.csv"</span><span class="p">))</span>
+    <span class="n">m</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">r</span><span class="o">/</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">metrics_by_step_fold.csv"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">m</span><span class="p">[(</span><span class="n">m</span><span class="o">.</span><span class="n">split</span><span class="o">==</span><span class="s2">"val"</span><span class="p">)</span><span class="o">&amp;</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">step</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span><span class="o">&amp;</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">model</span><span class="o">==</span><span class="s2">"MLP"</span><span class="p">)][[</span><span class="s2">"lag"</span><span class="p">,</span><span class="s2">"H"</span><span class="p">,</span><span class="s2">"strategy"</span><span class="p">,</span><span class="s2">"fold"</span><span class="p">,</span><span class="s2">"BDS_pvalue_h1"</span><span class="p">,</span><span class="s2">"BDS_n"</span><span class="p">]])</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"splits.png"</span><span class="p">,</span><span class="s2">"rmse_vs_horizon.png"</span><span class="p">,</span><span class="s2">"holdout_residuals.png"</span><span class="p">,</span><span class="s2">"rmse_L14_H14.png"</span><span class="p">,</span><span class="s2">"predictions_L14_H14.png"</span><span class="p">):</span>
+        <span class="n">display</span><span class="p">(</span><span class="n">Image</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="o">/</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)))</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">((</span><span class="n">r</span><span class="o">/</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">analysis.md"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<h3 class="rubric" id="close">Close</h3>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>lag</th>
+      <th>H</th>
+      <th>mean_error</th>
+      <th>std_error</th>
+      <th>Ljung_Box_p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>21</td>
+      <td>7</td>
+      <td>13619.233765</td>
+      <td>3860.711453</td>
+      <td>5.476977e-163</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>14</td>
+      <td>14</td>
+      <td>7251.381351</td>
+      <td>3214.942330</td>
+      <td>8.571938e-78</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>21</td>
+      <td>21</td>
+      <td>7924.465888</td>
+      <td>3596.749273</td>
+      <td>9.156264e-109</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>7</td>
+      <td>28</td>
+      <td>-2169.977874</td>
+      <td>3072.110832</td>
+      <td>3.754191e-51</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>lag</th>
+      <th>H</th>
+      <th>strategy</th>
+      <th>fold</th>
+      <th>BDS_pvalue_h1</th>
+      <th>BDS_n</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>16</th>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>1</td>
+      <td>1.492781e-56</td>
+      <td>218</td>
+    </tr>
+    <tr>
+      <th>48</th>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>2</td>
+      <td>4.047739e-44</td>
+      <td>218</td>
+    </tr>
+    <tr>
+      <th>80</th>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>3</td>
+      <td>2.213889e-34</td>
+      <td>218</td>
+    </tr>
+    <tr>
+      <th>112</th>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>4</td>
+      <td>1.232797e-59</td>
+      <td>218</td>
+    </tr>
+    <tr>
+      <th>144</th>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>5</td>
+      <td>3.505680e-41</td>
+      <td>218</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>17238</th>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>1</td>
+      <td>5.922968e-80</td>
+      <td>214</td>
+    </tr>
+    <tr>
+      <th>17354</th>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>2</td>
+      <td>2.564333e-59</td>
+      <td>214</td>
+    </tr>
+    <tr>
+      <th>17470</th>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>3</td>
+      <td>3.352320e-248</td>
+      <td>214</td>
+    </tr>
+    <tr>
+      <th>17586</th>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>4</td>
+      <td>0.000000e+00</td>
+      <td>214</td>
+    </tr>
+    <tr>
+      <th>17702</th>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>5</td>
+      <td>4.239374e-90</td>
+      <td>193</td>
+    </tr>
+  </tbody>
+</table>
+<p>240 rows × 6 columns</p>
+</div></div><img alt="_images/261f560484bba382d2518b41f084192c1fb9efff4f47e3191e6c6d7b9670db90.png" src="_images/261f560484bba382d2518b41f084192c1fb9efff4f47e3191e6c6d7b9670db90.png" />
+<img alt="_images/1dc7c82f18f1b90a03551c431109132816bdc4ede48927d1ef617bff6f3bd75b.png" src="_images/1dc7c82f18f1b90a03551c431109132816bdc4ede48927d1ef617bff6f3bd75b.png" />
+<img alt="_images/f640dcad2c22d667045c1d9d87bc2931dc9e5b3909208d10638b90909491f834.png" src="_images/f640dcad2c22d667045c1d9d87bc2931dc9e5b3909208d10638b90909491f834.png" />
+<img alt="_images/8b25a7d42ecfdc4d492baf43bd309fb4e631357e0ab695b3154838baf2c4a8ea.png" src="_images/8b25a7d42ecfdc4d492baf43bd309fb4e631357e0ab695b3154838baf2c4a8ea.png" />
+<img alt="_images/3450f05a5497a952b465fbba8865762aef7a2cb8324cc4a29860b541b108eb69.png" src="_images/3450f05a5497a952b465fbba8865762aef7a2cb8324cc4a29860b541b108eb69.png" />
+<h1 class="rubric" id="resultados-close">Resultados: Close</h1>
+<p>Datos de Binance BTCUSDT.</p>
+<h2 class="rubric" id="comparacion-de-estrategias-rmse-medio-de-las-16-configuraciones">Comparación de estrategias (RMSE medio de las 16 configuraciones)</h2>
+<ul class="simple">
+<li><p>forwardChaining: 5344.1797.</p></li>
+<li><p>groupKFold: 4343.4070.</p></li>
+<li><p>kFold: 3562.5733.</p></li>
+</ul>
+<p>Forward Chaining se usa para selección operativa porque entrena solo con el pasado; las demás estrategias son comparadores no causales. Los p-valores BDS no son prueba de independencia cuando superan 0.05; la media es descriptiva.</p>
+<h2 class="rubric" id="evaluacion-final-por-horizonte">Evaluación final por horizonte</h2>
+<ul class="simple">
+<li><p>H=7, L=21: RMSE validación 3304.7358; hold-out MLP 14119.9086, persistencia 3771.6149; BDS p=1.502e-193. El MLP no supera persistencia por RMSE.</p></li>
+<li><p>H=14, L=14: RMSE validación 4325.2256; hold-out MLP 9139.7868, persistencia 5098.4213; BDS p=5.916e-89. El MLP no supera persistencia por RMSE.</p></li>
+<li><p>H=21, L=21: RMSE validación 5563.7651; hold-out MLP 9649.6935, persistencia 6078.6780; BDS p=1.454e-109. El MLP no supera persistencia por RMSE.</p></li>
+<li><p>H=28, L=7: RMSE validación 5993.0711; hold-out MLP 7616.3361, persistencia 7009.4657; BDS p=3.381e-65. El MLP no supera persistencia por RMSE.</p></li>
+</ul>
+<h2 class="rubric" id="arquitecturas">Arquitecturas</h2>
+<p>La búsqueda representativa reutiliza una topología en todos los pares; no permite concluir que es óptima individualmente. Use –exhaustive para contrastar cambios. Las tablas architecture_effect resumen asociaciones descriptivas de profundidad, ancho y dropout; no son efectos causales.</p>
+<h2 class="rubric" id="degradacion-por-horizonte-forward-chaining">Degradación por horizonte (Forward Chaining)</h2>
+<ul class="simple">
+<li><p>L=7: H=7: 3665.2669, H=14: 4840.4162, H=21: 5629.4939, H=28: 5993.0711.</p></li>
+<li><p>L=14: H=7: 3621.4471, H=14: 4325.2256, H=21: 6051.7659, H=28: 7481.2327.</p></li>
+<li><p>L=21: H=7: 3304.7358, H=14: 5011.2845, H=21: 5563.7651, H=28: 7434.8356.</p></li>
+<li><p>L=28: H=7: 4131.4310, H=14: 4767.2964, H=21: 6435.6256, H=28: 7249.9817.</p></li>
+</ul>
+<h3 class="rubric" id="volatility">Volatility</h3>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>lag</th>
+      <th>H</th>
+      <th>mean_error</th>
+      <th>std_error</th>
+      <th>Ljung_Box_p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>7</td>
+      <td>7</td>
+      <td>-0.037894</td>
+      <td>0.028633</td>
+      <td>1.289905e-202</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>7</td>
+      <td>14</td>
+      <td>-0.031588</td>
+      <td>0.030511</td>
+      <td>1.012365e-241</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>7</td>
+      <td>21</td>
+      <td>-0.031473</td>
+      <td>0.034586</td>
+      <td>2.778577e-297</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>7</td>
+      <td>28</td>
+      <td>0.024131</td>
+      <td>0.019626</td>
+      <td>5.131198e-05</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>lag</th>
+      <th>H</th>
+      <th>strategy</th>
+      <th>fold</th>
+      <th>BDS_pvalue_h1</th>
+      <th>BDS_n</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>16</th>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>1</td>
+      <td>2.140017e-09</td>
+      <td>215</td>
+    </tr>
+    <tr>
+      <th>48</th>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>2</td>
+      <td>7.268265e-12</td>
+      <td>215</td>
+    </tr>
+    <tr>
+      <th>80</th>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>3</td>
+      <td>2.390985e-42</td>
+      <td>215</td>
+    </tr>
+    <tr>
+      <th>112</th>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>4</td>
+      <td>8.939545e-49</td>
+      <td>215</td>
+    </tr>
+    <tr>
+      <th>144</th>
+      <td>7</td>
+      <td>7</td>
+      <td>groupKFold</td>
+      <td>5</td>
+      <td>5.360197e-47</td>
+      <td>215</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>17238</th>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>1</td>
+      <td>2.278560e-224</td>
+      <td>212</td>
+    </tr>
+    <tr>
+      <th>17354</th>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>2</td>
+      <td>2.152946e-93</td>
+      <td>212</td>
+    </tr>
+    <tr>
+      <th>17470</th>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>3</td>
+      <td>3.722184e-16</td>
+      <td>212</td>
+    </tr>
+    <tr>
+      <th>17586</th>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>4</td>
+      <td>1.902652e-48</td>
+      <td>212</td>
+    </tr>
+    <tr>
+      <th>17702</th>
+      <td>28</td>
+      <td>28</td>
+      <td>kFold</td>
+      <td>5</td>
+      <td>3.845443e-15</td>
+      <td>185</td>
+    </tr>
+  </tbody>
+</table>
+<p>240 rows × 6 columns</p>
+</div></div><img alt="_images/ba450af038c8e8cb4e3dfe4e396d0c9f8d47bc0786de2e8e24256f50f1f592af.png" src="_images/ba450af038c8e8cb4e3dfe4e396d0c9f8d47bc0786de2e8e24256f50f1f592af.png" />
+<img alt="_images/5c0f9e7c755c67713fd357cab5053d03c0ebc9ecb6e849c49121b42c7e59f39c.png" src="_images/5c0f9e7c755c67713fd357cab5053d03c0ebc9ecb6e849c49121b42c7e59f39c.png" />
+<img alt="_images/37a32efdaae37fa5bcb375c483292b5212bf4631d6d73c7b822f3618dd128adb.png" src="_images/37a32efdaae37fa5bcb375c483292b5212bf4631d6d73c7b822f3618dd128adb.png" />
+<img alt="_images/19cc5f7cfb12928234d6ab13b0e0258e21e1bbb7e20ec8853b4ae9806ff89344.png" src="_images/19cc5f7cfb12928234d6ab13b0e0258e21e1bbb7e20ec8853b4ae9806ff89344.png" />
+<img alt="_images/7e7e040ca8a7d15562a77af15506d4201ae9f818109dfa45aa5f87d82f0236c7.png" src="_images/7e7e040ca8a7d15562a77af15506d4201ae9f818109dfa45aa5f87d82f0236c7.png" />
+<h1 class="rubric" id="resultados-volatility">Resultados: Volatility</h1>
+<p>Datos de Binance BTCUSDT.</p>
+<h2 class="rubric" id="id1">Comparación de estrategias (RMSE medio de las 16 configuraciones)</h2>
+<ul class="simple">
+<li><p>forwardChaining: 0.1009.</p></li>
+<li><p>groupKFold: 0.1648.</p></li>
+<li><p>kFold: 0.1443.</p></li>
+</ul>
+<p>Forward Chaining se usa para selección operativa porque entrena solo con el pasado; las demás estrategias son comparadores no causales. Los p-valores BDS no son prueba de independencia cuando superan 0.05; la media es descriptiva.</p>
+<h2 class="rubric" id="id2">Evaluación final por horizonte</h2>
+<ul class="simple">
+<li><p>H=7, L=7: RMSE validación 0.0622; hold-out MLP 0.0541, persistencia 0.0351; BDS p=7.377e-51. El MLP no supera persistencia por RMSE.</p></li>
+<li><p>H=14, L=7: RMSE validación 0.0858; hold-out MLP 0.0659, persistencia 0.0499; BDS p=1.484e-106. El MLP no supera persistencia por RMSE.</p></li>
+<li><p>H=21, L=7: RMSE validación 0.1066; hold-out MLP 0.0864, persistencia 0.0618; BDS p=4.143e-142. El MLP no supera persistencia por RMSE.</p></li>
+<li><p>H=28, L=7: RMSE validación 0.1268; hold-out MLP 0.0801, persistencia 0.0707; BDS p=0.000973. El MLP no supera persistencia por RMSE.</p></li>
+</ul>
+<h2 class="rubric" id="id3">Arquitecturas</h2>
+<p>La búsqueda representativa reutiliza una topología en todos los pares; no permite concluir que es óptima individualmente. Use –exhaustive para contrastar cambios. Las tablas architecture_effect resumen asociaciones descriptivas de profundidad, ancho y dropout; no son efectos causales.</p>
+<h2 class="rubric" id="id4">Degradación por horizonte (Forward Chaining)</h2>
+<ul class="simple">
+<li><p>L=7: H=7: 0.0622, H=14: 0.0858, H=21: 0.1066, H=28: 0.1268.</p></li>
+<li><p>L=14: H=7: 0.0657, H=14: 0.0890, H=21: 0.1104, H=28: 0.1311.</p></li>
+<li><p>L=21: H=7: 0.0745, H=14: 0.0942, H=21: 0.1150, H=28: 0.1359.</p></li>
+<li><p>L=28: H=7: 0.0729, H=14: 0.0946, H=21: 0.1150, H=28: 0.1351.</p></li>
+</ul>
+</div>
+</div>
+<section id="interpretacion-y-conclusion">
+<h3>Interpretación y conclusión<a class="headerlink" href="#interpretacion-y-conclusion" title="Link to this heading">#</a></h3>
+<p><strong>BDS y Ljung-Box.</strong> Los ocho modelos finales rechazan la hipótesis iid de BDS al 5% en los residuos del primer paso del hold-out. Ljung-Box también rechaza ausencia de autocorrelación en todos los modelos. No puede inferirse una tasa de rechazo de todos los folds a partir de las tablas truncadas.</p>
+<p><strong>Sesgo.</strong> Los residuos medios del precio son positivos en los horizontes de 7, 14 y 21 días, indicando subestimación en el primer paso; a 28 días son negativos. Para volatilidad, son negativos en los tres primeros horizontes y positivos a 28 días.</p>
+<p><strong>Conclusión.</strong> La MLP no supera persistencia en ninguno de los horizontes finales. La dependencia residual y los cambios de nivel o volatilidad sugieren limitaciones de generalización. Como trabajo futuro se propone modelar retornos, evaluar arquitecturas recurrentes y contrastar modelos GARCH para volatilidad, conservando una evaluación temporal causal.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="3_model_training.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">3. Entrenamiento, validación y prueba</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generar-todas-las-figuras-y-discusion-de-resultados">4.1 Generar todas las figuras y discusión de resultados</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#residuos-y-comparacion-por-estrategia">4.2 Residuos y comparación por estrategia</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-y-conclusion">Interpretación y conclusión</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Carlos Romero y Camilo Mujica
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

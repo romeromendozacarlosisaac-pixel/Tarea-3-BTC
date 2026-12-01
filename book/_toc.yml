@@ -1,0 +1,7 @@
+format: jb-book
+root: intro
+chapters:
+  - file: 1_eda
+  - file: 2_architecture_search
+  - file: 3_model_training
+  - file: 4_residual_analysis
