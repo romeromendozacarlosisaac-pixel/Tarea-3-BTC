@@ -1,0 +1,9 @@
+{
+  "source": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1d",
+  "symbol": "BTCUSDT",
+  "frequency": "1d",
+  "start": "2018-01-01",
+  "end": "2025-12-31",
+  "rows": 2922,
+  "sha256": "2b0436cd88f9cb4c538d747293e7492ec75fe6affe811a2c19476a81e878c8d3"
+}

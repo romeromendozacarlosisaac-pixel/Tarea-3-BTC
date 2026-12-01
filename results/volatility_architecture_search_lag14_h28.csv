@@ -1,0 +1,2 @@
+lag,H,source_lag,source_H,status,arquitectura,dropout_mask
+14,28,14,14,reused_not_searched,"[64, 256, 256]","[false, true, true]"
